@@ -1,4 +1,4 @@
-// Envio de fotos para o GitHub (mesma técnica da Luary CDN): converte para WebP e grava tudo em UM commit.
+// Envio de fotos para o GitHub (um commit por publicação): converte para WebP e grava tudo em UM commit.
 // O token do GitHub nunca é salvo: vive só na memória da aba aberta.
 import { GITHUB } from "./config.js";
 export { GITHUB };

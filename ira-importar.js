@@ -1,6 +1,6 @@
 /* Importação de empresas por planilha (CSV). Tudo roda no navegador; nada é enviado até você confirmar. */
 
-export const COLUNAS = ['nome', 'categoria', 'subcategoria', 'bairro', 'endereco', 'telefone', 'whatsapp', 'horario_seg_sex', 'horario_sab', 'horario_dom', 'descricao', 'servicos', 'palavras', 'site', 'instagram', 'facebook', 'latitude', 'longitude', 'emergencia', 'orcamento'];
+export const COLUNAS = ['nome', 'categoria', 'subcategoria', 'bairro', 'endereco', 'telefone', 'whatsapp', 'horario_seg_sex', 'horario_sab', 'horario_dom', 'descricao', 'servicos', 'palavras', 'site', 'instagram', 'facebook', 'latitude', 'longitude', 'emergencia', 'orcamento', 'tipo_negocio'];
 
 const ALIASES = {
   nome: ['nome', 'empresa', 'nome_da_empresa', 'nome_fantasia', 'estabelecimento'],
@@ -22,7 +22,8 @@ const ALIASES = {
   latitude: ['latitude', 'lat'],
   longitude: ['longitude', 'lng', 'long', 'lon'],
   emergencia: ['emergencia', 'plantao', '24h'],
-  orcamento: ['orcamento', 'faz_orcamento']
+  orcamento: ['orcamento', 'faz_orcamento'],
+  tipo_negocio: ['tipo_negocio', 'tipo', 'formalizacao']
 };
 
 /* Palavras comuns que o comerciante escreve no lugar da categoria do guia. */
@@ -200,6 +201,8 @@ export function converter(objetos, { categorias, existentes = [], ordemInicial =
     const donoTel = tel && telefones.get(tel);
     if (donoTel && situacao === 'novo') avisos.push(`Telefone já cadastrado em "${donoTel}".`);
 
+    const tn = String(o.tipo_negocio || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const tipoNeg = /^mei/.test(tn) ? 'mei' : /autonom/.test(tn) ? 'autonomo' : /(nao|ainda)/.test(tn) ? 'naotem' : /cnpj|empresa|ltda|me$/.test(tn) ? 'cnpj' : '';
     const anterior = porId.get(id);
     const item = erros.length ? null : {
       ...(situacao === 'atualizar' ? anterior : {}),
@@ -211,6 +214,7 @@ export function converter(objetos, { categorias, existentes = [], ordemInicial =
       horarios: horariosFinal,
       telefone: tel ? formataTelefone(tel) : '', whatsapp: wa ? `55${wa}` : '',
       emergencia: simNao(o.emergencia), orcamento: simNao(o.orcamento),
+      ...(tipoNeg ? { tipoNegocio: tipoNeg } : {}),
       site, redes: { instagram: ig || '', facebook: fb || '' }, localizacao,
       ...(situacao === 'novo' ? { plano: 'gratis', planoAte: '', nota: { media: 0, qtd: 0 }, entrega: null, retirada: false, fotos: 0, ativo: true, verificado: false, ordem: ordem++, fonte: 'importacao', importadoEm: agora } : {})
     };
@@ -221,9 +225,9 @@ export function converter(objetos, { categorias, existentes = [], ordemInicial =
 /* ---------- modelo para baixar ---------- */
 export function modeloCSV() {
   const exemplos = [
-    ['Padaria Pão Quente', 'Alimentação', 'Padaria e confeitaria', 'Centro', 'Rua das Flores, 120', '(19) 3456-7890', '(19) 99999-0001', '6h às 19h', '6h às 13h', 'fechado', 'Pães frescos, bolos e salgados todos os dias.', 'Pães; Bolos; Salgados; Café', 'pao, bolo, cafe da manha, lanche', '@padariapaoquente', '', '-22.5833', '-47.5233', 'não', 'não'],
-    ['Eletricista Carlos', 'Casa e obra', 'Instalações elétricas', 'Vila Nova', '', '', '(19) 99999-0002', '8h às 18h', '8h às 12h', '', 'Atendo residências e comércios.', 'Instalação; Reparos; Quadro de luz', 'eletrica, tomada, fiacao, disjuntor', '', '', '', '', 'sim', 'sim'],
-    ['Farmácia Saúde 24h', 'Saúde', '', 'Centro', 'Av. Principal, 450', '(19) 3456-1000', '', '24h', '', '', '', 'Medicamentos; Entrega', 'remedio, farmacia, plantao', '', '', '', '', 'sim', 'não']
+    ['Padaria Pão Quente', 'Alimentação', 'Padaria e confeitaria', 'Centro', 'Rua das Flores, 120', '(19) 3456-7890', '(19) 99999-0001', '6h às 19h', '6h às 13h', 'fechado', 'Pães frescos, bolos e salgados todos os dias.', 'Pães; Bolos; Salgados; Café', 'pao, bolo, cafe da manha, lanche', '', '@padariapaoquente', '', '-22.5833', '-47.5233', 'não', 'não', 'mei'],
+    ['Eletricista Carlos', 'Casa e obra', 'Instalações elétricas', 'Vila Nova', '', '', '(19) 99999-0002', '8h às 18h', '8h às 12h', '', 'Atendo residências e comércios.', 'Instalação; Reparos; Quadro de luz', 'eletrica, tomada, fiacao, disjuntor', '', '', '', '', '', 'sim', 'sim', 'autonomo'],
+    ['Farmácia Saúde 24h', 'Saúde', '', 'Centro', 'Av. Principal, 450', '(19) 3456-1000', '', '24h', '', '', '', 'Medicamentos; Entrega', 'remedio, farmacia, plantao', '', '', '', '', '', 'sim', 'não', 'cnpj']
   ];
   const q = (v) => (/[;"\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v);
   return '﻿' + [COLUNAS, ...exemplos].map((l) => l.map(q).join(';')).join('\r\n') + '\r\n';

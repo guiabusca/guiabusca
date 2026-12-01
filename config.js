@@ -1,4 +1,4 @@
-// Configuração provisória do guia. Troque Firebase/GitHub antes do lançamento.
+// Configuração do guia. PILOTO em Iracemápolis: preencha os campos marcados com "PREENCHER" abaixo.
 export const firebaseConfig = {
   apiKey: "AIzaSyCAiTnEr1KoZBKic0zcK1_0hbU52O8EoOA",
   authDomain: "guia-busca-6bb88.firebaseapp.com",
@@ -12,8 +12,19 @@ export const firebaseConfig = {
 // Altere para true antes de publicar o painel em produção.
 export const ADMIN_AUTH_REQUIRED = true;
 
-// Marca e cidade. Para abrir outra cidade ou outro segmento (ex.: Guia Busca Hotéis),
-// copie o projeto e troque apenas este bloco, os dados e as categorias.
+// Cidades atendidas. O guia funciona com várias cidades no mesmo site:
+//   id     = identificador curto, sem acento ou espaço (é o que fica gravado em cada empresa)
+//   ativa  = true aparece para escolher; false aparece como "em breve" (serve para medir interesse)
+// A PRIMEIRA cidade da lista é a padrão: empresas sem cidade informada pertencem a ela.
+// Para abrir uma cidade nova: acrescente uma linha aqui e escolha a cidade ao cadastrar as empresas no painel.
+export const CIDADES = [
+  { id: "iracemapolis", nome: "Iracemápolis", uf: "SP", ativa: true },
+  // { id: "limeira", nome: "Limeira", uf: "SP", ativa: false },
+  // { id: "americana", nome: "Americana", uf: "SP", ativa: false },
+];
+
+// Marca. A cidade (city/uf) abaixo é só o valor inicial: o site troca sozinho conforme a cidade escolhida em CIDADES.
+// Para outro segmento (ex.: Guia Busca Hotéis), copie o projeto e troque este bloco, os dados e as categorias.
 export const BRAND = {
   name: "Guia Busca",
   tagline: "O que você procura, perto de você",
@@ -21,17 +32,33 @@ export const BRAND = {
   uf: "SP",
   segmento: "Cidade",                      // "Cidade", "Hotéis"... aparece no rodapé e nos textos de compartilhamento
   siteUrl: "https://guiabusca.github.io/guiabusca",     // troque pelo endereço real (usado em compartilhamento e Google)
-  whatsapp: "",                            // WhatsApp do próprio guia, só números com DDD (ex.: 5519999999999). Vazio = botão some
-  email: "",                               // e-mail de contato do guia (aparece como alternativa ao WhatsApp para "Informar erro ou remover")
+  whatsapp: "",                            // PREENCHER: WhatsApp do próprio guia, só números com DDD (ex.: 5519999999999). Vazio = botão some
+  email: "guiabusca8@gmail.com",                            // PREENCHER: e-mail de contato do guia (aparece como alternativa ao WhatsApp para "Informar erro ou remover")
   whatsappMessage: "Olá! Vi sua empresa no Guia Busca e gostaria de mais informações.",
-  adminLabel: "Central Guia Busca"
+  adminLabel: "Central Guia Busca",
+  operador: "",                            // PREENCHER: nome ou razão social de quem opera o guia (aparece na Política de Privacidade)
+  cnpj: ""                                 // PREENCHER: CNPJ (ou deixe vazio se ainda não tiver; a política mostra só o nome)
+};
+
+// Como o site lê a lista de empresas:
+//   "ao-vivo"  = lê o Firestore a cada visita (empresa nova aparece na hora). Ideal para o PILOTO: poucas empresas e poucas visitas.
+//                Gasta (visitas x empresas) leituras por dia; o limite gratuito é 50.000. Se o limite acabar, o site usa
+//                automaticamente o arquivo data/negocios.json como reserva.
+//   "estatico" = lê só data/negocios.json (0 leituras por visita; precisa publicar a lista depois de cada edição). Use quando
+//                passar de ~40.000 leituras/dia, ou seja, (visitas por dia x número de empresas) > 40.000.
+export const MODO_DADOS = "ao-vivo";
+
+// Metas do piloto (30 dias). Aparecem como barras de progresso na "Visão geral" do painel. Ajuste como quiser.
+export const PILOTO = {
+  inicio: "",                              // PREENCHER no dia da divulgação (AAAA-MM-DD). Ex.: "2026-12-01"
+  metas: { empresas: 60, visitas: 1500, whatsapp: 300, cadastros: 30 }
 };
 
 // Atalhos "Mais buscados" na página inicial (o morador leigo não sabe o que digitar).
 export const BUSCAS_POPULARES = ["Farmácia", "Marmita", "Salão", "Cachorro", "Festa", "Portão"];
 
 // true = mostra aviso "dados de demonstração" no rodapé. Coloque false quando trocar pelos dados reais.
-export const MODO_DEMO = true;
+export const MODO_DEMO = false;
 
 // Busca inteligente: cada grupo reúne palavras que significam a mesma coisa para o morador.
 // Quem digita qualquer uma encontra empresas que usem as outras. Sem acento e minúsculas.
@@ -211,11 +238,17 @@ export const COLECOES = {
   novidades: "ira_novidades",
   plantoes: "ira_plantoes",
   configuracoes: "ira_configuracoes",
-  mensagens: "ira_mensagens"
+  mensagens: "ira_mensagens",
+  metricas: "ira_metricas",   // contadores diários (visitas, buscas, origem)
+  buscas: "ira_buscas"        // o que as pessoas procuraram (e se havia resultado)
 };
 
 export const IMAGE_BASE = "images/";
-export const GITHUB = { user: "guiabusca", repo: "guiabusca", branch: "main", pasta: "images" };
+// Onde o painel publica as fotos. No GitHub Pages (usuario.github.io/repositorio) detecta sozinho o repositório
+// em que o site está rodando, assim o mesmo config.js serve para teste, demo e oficial sem gravar no repositório errado.
+const _gh = typeof location !== "undefined" && /\.github\.io$/.test(location.hostname)
+  ? { user: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || "" } : null;
+export const GITHUB = { user: _gh?.user || "guiabusca", repo: _gh?.repo || "guiabusca", branch: "main", pasta: "images" };
 export const PRECOS = Object.fromEntries(Object.entries(PLANOS).map(([id, plano]) => [id, plano.price]));
 
 // ---------------------------------------------------------------------------

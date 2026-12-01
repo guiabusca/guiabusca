@@ -10,14 +10,14 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="canonical" href="https://guiabusca.com.br/">
+<link rel="canonical" href="https://guiabusca.github.io/guiabusca/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Guia Busca">
 <meta property="og:title" content="Guia Busca Iracemápolis · O que você procura, perto de você">
 <meta property="og:description" content="Farmácia, comida, serviços, beleza e muito mais. Veja quem está aberto agora e chame no WhatsApp.">
-<meta property="og:url" content="https://guiabusca.com.br/">
-<meta property="og:image" content="https://guiabusca.com.br/og-image.png">
+<meta property="og:url" content="https://guiabusca.github.io/guiabusca/">
+<meta property="og:image" content="https://guiabusca.github.io/guiabusca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -180,12 +180,37 @@ main{min-height:calc(100vh - var(--header-h))}
 .pp-col{min-width:0;overflow:hidden;padding:2px}
 .pp-label{display:block;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .pp-note{margin:0 0 12px;color:var(--muted);font-size:12px}
+.pv-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);margin:0 0 10px}
+.pv-toggle button{border:0;background:none;padding:8px 16px;border-radius:999px;font:800 13px var(--body, inherit);color:var(--muted);cursor:pointer;min-height:36px}
+.pv-toggle button[aria-pressed=false]{background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.pv-toggle button[aria-pressed=true]{background:var(--surface)!important;color:var(--ink)!important;box-shadow:var(--shadow-sm)!important}
+.pv-desk{grid-template-columns:minmax(0,1fr)!important}
+.pp-browser{border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.pb-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--surface-2)}
+.pb-bar i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.pb-bar span{margin-left:8px;flex:1;min-width:0;background:var(--surface);border-radius:999px;padding:3px 12px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-stage{position:relative;overflow:hidden;width:100%;border-radius:12px;background:var(--surface)}
+.pv-iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:var(--surface);color-scheme:light dark}
+.pp-device .pv-stage{border-radius:16px}
+body.previa{background:var(--surface);overflow:hidden}
+body.previa > *:not(#veil):not(script):not(style){display:none!important}
+body.previa .veil{background:var(--surface);pointer-events:none}
+body.previa .sheet{pointer-events:auto;box-shadow:none}
+body.previa .sheet-close{display:none}
+body.previa .sheet-info a,body.previa .sheet-actions{pointer-events:none}
+.pb-search{position:relative;padding:14px;max-width:680px}.pb-search .row-card{margin:0}
+.pb-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding:16px}
+.pb-body .pb-gal .mock-gal{height:210px}.pb-body .pb-info{padding:0;background:none;border:0;box-shadow:none}
+@media(max-width:560px){.pb-body{grid-template-columns:1fr}.pb-body .pb-gal .mock-gal{height:150px}}
 .mock{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;overflow:hidden}
 .mock-num{font-size:12px;color:var(--muted)}.mock-num .ico{width:15px;height:15px;color:#25d366;vertical-align:-3px}.mock-num b{color:var(--ink)}
 .mock-btns{flex-wrap:wrap}
 .mock-gal{display:flex;gap:4px;height:74px;position:relative;overflow:hidden;border-radius:9px}
 .mock-gal span{flex:1;min-width:0;border-radius:9px;background:linear-gradient(135deg,var(--surface-2),color-mix(in srgb,var(--coral) 18%,var(--surface-2)));display:grid;place-items:center;color:var(--coral)}
 .mock-gal span.big{flex:2.4}
+.mock-gal img{flex:1;min-width:0;width:0;height:100%;border-radius:9px;object-fit:cover;display:block}.mock-gal img.big{flex:2.4}
+.foto-mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:4px;background:linear-gradient(transparent,rgba(16,36,72,.7))}
+.foto-item .foto-mv button{position:static;right:auto;top:auto;width:32px;height:28px;border-radius:8px;font-size:13px}.foto-item .foto-mv button[disabled]{opacity:.25;cursor:default}
 .mock-gal .ico{width:26px;height:26px}
 .mock-gal em{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:999px;background:rgba(16,36,72,.75);color:#fff;font-size:11px;font-style:normal;font-weight:800}
 .mock-name{font:700 16px/1.2 var(--display)}
@@ -215,6 +240,14 @@ main{min-height:calc(100vh - var(--header-h))}
 .more-info summary{cursor:pointer;font-weight:800;min-height:28px}.more-info summary small{color:var(--muted);font-weight:600}
 .more-info label{display:block;margin-top:10px}
 .more-hint{margin:8px 0 0;color:var(--muted);font-size:12px}
+.tipo-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.5;background:var(--surface-2);color:var(--muted);vertical-align:1px;white-space:nowrap}
+.tipo-tag.tipo-mei{color:#2d6fc4;background:color-mix(in srgb,#4788d9 12%,var(--surface))}
+.tipo-tag.tipo-cnpj{color:var(--green);background:color-mix(in srgb,var(--green) 13%,var(--surface))}
+.detail-pill.tipo-mei{color:#2d6fc4}.detail-pill.tipo-cnpj{color:var(--green)}
+.formal-grid{display:grid;gap:12px;max-width:760px}.formal-grid h3{margin:0 0 6px}.formal-grid p{margin:6px 0}
+.formal-list{margin:8px 0;padding-left:20px;display:grid;gap:5px}
+.formal-cta{display:inline-block;margin-top:8px;padding:12px 16px;border-radius:12px;background:var(--coral);color:#fff!important;font-weight:800;text-align:center}
+.formal-end{margin-top:16px}.formal-hint a{font-weight:700}
 
 /* ==========================================================================
    4. HERO E BUSCA
@@ -308,9 +341,17 @@ main{min-height:calc(100vh - var(--header-h))}
 .cover img{width:100%;height:100%;display:block;object-fit:contain;transition:transform .6s;background:var(--surface)}
 .business-card:hover .cover img{transform:scale(1.06)}
 .cover::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(8,20,45,.65))}
-.badge{position:absolute;z-index:1;left:11px;top:11px;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#15315c;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
+.badge{position:static;z-index:auto;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#15315c;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .badge.premium{background:var(--amber);color:#32220a}
-.badge.verified{left:auto;right:11px;background:var(--green);color:#fff}
+.badge.verified{background:var(--green);color:#fff}
+.row-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px}
+.row-badges .rbadge,.mini-badges .rbadge{position:static;box-shadow:none}
+.ilus-tag{display:inline-flex;align-items:center;font-size:.66rem;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;border:1px dashed var(--muted);color:var(--muted);background:transparent;white-space:nowrap}
+.ilus-note{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:12px;border:1px dashed var(--muted);color:var(--muted);font-size:.78rem;font-weight:600;line-height:1.35}
+.rb-demo{background:color-mix(in srgb,var(--blue) 14%,var(--surface));color:var(--navy)}
+.row-verified{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,var(--surface));color:var(--green);font-size:10px;font-weight:800}
+.mini-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .save{position:absolute;z-index:2;right:10px;top:53px;width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(9,22,45,.5);color:#fff;backdrop-filter:blur(7px)}
 .save[aria-pressed=true]{background:#fff;color:var(--coral)}
 .save[aria-pressed=true] .ico{fill:currentColor}
@@ -561,7 +602,7 @@ footer a{color:var(--coral);font-weight:700}
   .brand-mark{width:39px;height:39px;border-radius:12px}
   .brand-mark svg{width:24px;height:24px}
   .brand-name{font-size:25px}
-  .brand small,.city-chip{display:none}
+  .brand small{display:none}
   .hero{padding:42px 0 22px;gap:25px}
   .hero .lead{font-size:16px}
   .hero-search{max-width:none}
@@ -821,6 +862,230 @@ input,select,textarea{font-size:16px}
 }
 .gmaps{width:18px;height:18px}
 @media(max-width:560px){:root{--display:var(--body)}.row-body h3,.card-body h3,.sheet-info h2,.detail-block h3,.panel h3,.news-card h3,.cta-business h2,.mini-body strong,.brand-name{font-weight:800;letter-spacing:-.01em}.sheet-info h2{font-size:30px;line-height:1.05}}
+
+/* ---- Cidade visível no cabeçalho ---- */
+.city-chip{position:relative;gap:7px;padding:4px 12px 4px 10px;text-align:left}
+.city-label{display:grid;line-height:1.1}
+.city-label small{font-size:10px;font-weight:700;opacity:.8}
+.city-label strong{font-size:14px;font-weight:800;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.site-header .city-chip strong{color:#fff}
+.city-label strong i{font-style:normal;opacity:.75;font-weight:700}
+.city-caret{width:14px;height:14px;flex:none}
+.city-chip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.city-chip.is-multi{cursor:pointer}
+.city-chip:focus-within{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:720px){.city-chip{min-height:42px;padding:3px 10px 3px 9px;gap:5px}.city-label strong{font-size:13px;max-width:none;overflow:visible}.city-chip{flex:none}.brand{min-width:0;gap:8px}.brand-mark{flex:none}.brand-name{font-size:21px;white-space:nowrap}.city-label strong i{display:none}.city-label small{font-size:9px}.header-tools{gap:6px}}
+/* ---- Modo "Busca rápida" (celular) ---- */
+.footer-modo{display:none;border:0;background:none;padding:4px 0;color:var(--coral);font:700 12px inherit;cursor:pointer}
+@media(max-width:720px){[data-modo=completo] .footer-modo{display:block}}
+.modo-toggle{display:none}
+.stories-head{display:none}
+@media(max-width:720px){
+  .modo-toggle{display:flex;gap:4px;padding:4px;margin:10px 14px 0;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+  .modo-toggle button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:800 13px var(--body,inherit);cursor:pointer}
+  .modo-toggle button .ico{width:16px;height:16px}
+  .modo-toggle button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+  .stories-head{display:flex;justify-content:space-between;align-items:center;margin:14px 14px 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stories{display:flex;gap:14px;overflow-x:auto;padding:2px 14px 6px;scrollbar-width:none}
+  .stories::-webkit-scrollbar{display:none}
+  .story{flex:none;width:68px;display:grid;justify-items:center;gap:5px;border:0;background:none;padding:0;color:var(--ink);cursor:pointer}
+  .story-ring{display:block;width:60px;height:60px;padding:3px;border-radius:50%;border:2.5px solid var(--green)}
+  .story-ring.plan-premium{border-color:#d9b25e}
+  .story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--surface-2);display:block}
+  .story-name{font-size:11px;font-weight:700;line-height:1.15;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chip-row.quick-intents{display:flex;flex-wrap:nowrap;overflow-x:auto;margin:8px 0 0;padding:2px 14px 4px;gap:8px}
+  .quick-intents .filter-chip{min-height:38px;white-space:nowrap;padding:0 12px;font-size:13px}
+  .quick-bairro{display:flex;gap:8px;align-items:center;margin:6px 14px 0}.quick-bairro select{flex:1;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:700 14px inherit}
+  [data-modo=rapido] .row-sub{white-space:normal;overflow:visible;text-overflow:clip}
+  [data-modo=rapido] .geo-note,[data-modo=rapido] .notice-inline{font-size:12px;padding:8px 10px}
+  .chip-row.quick-cats{display:flex;flex-wrap:nowrap;overflow-x:auto;margin:6px 0 0;padding:4px 14px 6px;gap:8px}
+  .quick-cats .cat-chip{flex-direction:row;min-height:40px;min-width:0;padding:0 14px;font-size:13px;white-space:nowrap}
+  .quick-results{padding-left:14px;padding-right:14px}
+  [data-modo=rapido] .global-search{margin:10px 14px 0}
+  [data-modo=rapido] .row-chips,[data-modo=rapido] .row-card .rating-label,[data-modo=rapido] .sponsor-note,[data-modo=rapido] .result-line .result-count{display:none}
+  [data-modo=rapido] .row-card{padding:10px;gap:8px;border-radius:16px}
+  [data-modo=rapido] .row-media,[data-modo=rapido] .row-thumb,[data-modo=rapido] .row-card.plan-premium .row-media,[data-modo=rapido] .row-card.plan-premium .row-thumb{width:72px;height:72px}
+  [data-modo=rapido] .row-body h3{font-size:16px}
+  [data-modo=rapido] .row-list{gap:8px}
+  [data-modo=rapido] .result-line h2{font-size:15px}
+  [data-modo=rapido] footer{display:none}
+}
+
+/* ===================== PLANOS, VITRINE E DEMONSTRAÇÃO ===================== */
+.deck-head{display:flex;gap:12px;align-items:flex-start;margin:22px 0 4px}
+.deck-head .step-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:800;font-size:14px}
+.deck-head h3{margin:0;font:700 26px/1.05 var(--display)}.deck-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.plan-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0 6px;align-items:stretch}
+.plan-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 16px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;isolation:isolate;overflow:hidden;color:var(--ink)}
+article.plan-card{cursor:default}
+.plan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pc-input{position:absolute;opacity:0;pointer-events:none;inset:0}
+.plan-card.on{border-color:var(--coral);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 20%,transparent),var(--shadow)}
+.plan-card:has(.pc-input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.pc-fita{align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--coral);color:#fff}
+.pc-head{display:flex;align-items:center;gap:9px}
+.pc-ico,.st-ico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);color:var(--navy)}
+.pc-ico svg,.st-ico svg{width:18px;height:18px}
+.pc-name{font:700 26px/1 var(--display)}
+.pc-price b{font:800 34px/1 var(--body);letter-spacing:-.02em}.pc-price small{color:var(--muted);font-weight:700;margin-left:3px}
+.pc-day{color:var(--muted);font-size:12px;font-weight:700}
+.pc-desc{font-size:13px;color:var(--muted);min-height:2.6em}
+.pc-list{list-style:none;margin:6px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px;font-size:13px;flex:1;align-content:start}
+.pc-list li{display:flex;gap:8px;align-items:flex-start;line-height:1.3}
+.pc-list li svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--green)}
+.pc-list li.n{color:var(--muted)}.pc-list li.n svg{color:var(--muted);opacity:.8}
+.pc-list li.all{font-weight:800}
+.pc-list li em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.pc-sel{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);color:transparent;transition:.25s}
+.pc-sel svg{width:14px;height:14px}
+.plan-card.on .pc-sel{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.08)}
+.pc-presenca .pc-ico,.pc-presenca .st-ico{background:color-mix(in srgb,var(--blue) 16%,var(--surface));color:var(--blue)}
+.pc-destaque .pc-ico,.pc-destaque .st-ico{background:color-mix(in srgb,var(--coral) 16%,var(--surface));color:var(--coral)}
+.plan-card.pc-destaque{border-color:color-mix(in srgb,var(--coral) 50%,var(--line))}
+.plan-card.pc-premium{color:#fff;border-color:#c9a24a;background:radial-gradient(120% 90% at 100% 0%,rgba(232,198,106,.28),transparent 55%),linear-gradient(160deg,#16305e,#0c1b3a)}
+.pc-premium .pc-name,.pc-premium .pc-price b{color:#fff}
+.pc-premium .pc-desc,.pc-premium .pc-day,.pc-premium .pc-price small,.pc-premium .pc-list li.n{color:rgba(255,255,255,.7)}
+.pc-premium .pc-list{border-color:rgba(255,255,255,.22)}.pc-premium .pc-list li svg{color:#e8c66a}
+.pc-premium .pc-ico{background:rgba(232,198,106,.18);color:#e8c66a}
+.pc-premium .pc-fita{background:linear-gradient(90deg,#c4933d,#e8c66a);color:#2b1d00}
+.pc-premium .pc-list li em{background:rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.plan-card.pc-premium::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.16) 50%,transparent 64%);transform:translateX(-130%);animation:pcShine 6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes pcShine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.pc-cta{display:block;width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:14px;background:var(--coral);color:#fff;font:800 15px var(--body);cursor:pointer;box-shadow:0 10px 24px rgba(230,106,78,.32);transition:transform .2s,box-shadow .2s}
+.pc-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(230,106,78,.42)}
+.pc-cta.sm{display:inline-block;width:auto;margin:0;padding:9px 13px;font-size:12px;border-radius:12px}
+.pc-premium .pc-cta{background:linear-gradient(90deg,#c4933d,#e8c66a);color:#2b1d00;box-shadow:0 10px 24px rgba(196,147,61,.4)}
+.pc-gratis .pc-cta{background:var(--navy);box-shadow:none}
+.deck-swipe{display:none;margin:0;text-align:center;color:var(--muted);font-size:12px;font-weight:700}
+.submit-note{margin:8px 0 0;text-align:center;color:var(--muted);font-size:12px}
+/* resumo, ganhos e perdas */
+.pb-summary{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;background:var(--surface-2);margin:6px 0 4px}
+.pb-summary small{display:block;color:var(--muted);font-size:11px;font-weight:700}.pb-summary strong{font:700 24px/1 var(--display)}
+.pb-price{margin-left:auto;font:800 26px/1 var(--body)}.pb-price small{display:inline;font-size:12px}
+.pb-gain,.pb-loss{margin:12px 0;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
+.pb-gain{border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:color-mix(in srgb,var(--green) 6%,var(--surface))}
+.pb-loss{border-color:color-mix(in srgb,var(--coral) 40%,var(--line));background:color-mix(in srgb,var(--coral) 6%,var(--surface))}
+.pb-gain p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.st-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.st-chip{display:inline-flex;gap:5px;align-items:center;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800;line-height:1}
+.st-chip svg{width:14px;height:14px}
+.st-chip.on{background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green)}
+.st-chip.off{background:var(--surface-2);color:var(--muted)}.st-chip em{font-style:normal;font-size:10px;opacity:.85}
+/* comparação */
+.cmp-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);margin:10px 0}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp tbody th{text-align:left;font-weight:700;position:sticky;left:0;background:var(--surface)}
+.cmp thead th{font-weight:800;vertical-align:bottom}.cmp thead th small{display:block;color:var(--muted);font-weight:700}
+.cmp thead th.rec{color:var(--coral)}.cmp thead th.pc-premium span{color:var(--amber)}
+.cmp td.y{color:var(--green)}.cmp td.y svg{width:18px;height:18px}.cmp td.n{color:var(--muted)}.cmp td.t{font-weight:800}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.plan-compare{margin:12px 0;border:1.5px solid var(--line);border-radius:16px;padding:4px 14px;background:var(--surface)}
+.plan-compare summary{cursor:pointer;padding:10px 0;font-weight:800}
+.cmp-title{margin:26px 0 4px;font:700 28px/1 var(--display)}
+.faq{margin:22px 0;display:grid;gap:8px}
+.faq details{border:1.5px solid var(--line);border-radius:14px;padding:2px 14px;background:var(--surface)}
+.faq summary{cursor:pointer;padding:12px 0;font-weight:800}.faq p{margin:0 0 12px;color:var(--muted)}
+/* prévia em aparelho */
+.pp-device{position:relative;padding:22px 10px 12px;border-radius:30px;background:linear-gradient(160deg,#1a2c52,#0f1c38);box-shadow:var(--shadow-sm)}
+.pp-notch{position:absolute;top:8px;left:50%;width:54px;height:6px;border-radius:99px;background:rgba(255,255,255,.28);transform:translateX(-50%)}
+.pp-first{position:absolute;top:-9px;right:14px;z-index:2;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,#c4933d,#e8c66a);color:#2b1d00;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pp-device .row-card,.pp-device .mock{background:var(--surface);margin:0}
+/* demonstração */
+.demo-bar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:7px 14px;background:linear-gradient(90deg,#c4933d,#e8c66a);color:#2b1d00;font-size:12px;font-weight:800;text-align:center}
+.demo-bar svg{width:13px;height:13px;vertical-align:-2px}.demo-bar a{color:#2b1d00;text-decoration:underline}
+.demo-hero{position:relative;margin:18px 0 8px;padding:30px 22px;border-radius:28px;color:#fff;overflow:hidden;background:radial-gradient(90% 120% at 95% -10%,rgba(244,164,136,.55),transparent 55%),radial-gradient(70% 90% at 0% 110%,rgba(70,136,219,.5),transparent 60%),linear-gradient(150deg,#102448,#17396b);box-shadow:var(--shadow)}
+.demo-hero h1{font:700 clamp(34px,6vw,58px)/.98 var(--display);margin:12px 0 10px;max-width:760px}.demo-hero h1 em{color:var(--coral-2)}
+.demo-hero p{max-width:560px;color:rgba(255,255,255,.86);margin:0}
+.demo-chip{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:800;backdrop-filter:blur(6px)}
+.demo-chip svg{width:13px;height:13px;color:#e8c66a}
+.demo-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn-solid,.btn-glass{display:inline-block;padding:13px 18px;border-radius:14px;font-weight:800;text-align:center}
+.btn-solid{background:var(--coral);color:#fff!important;box-shadow:0 10px 24px rgba(230,106,78,.45)}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff!important;border:1px solid rgba(255,255,255,.32)}
+.demo-trust{list-style:none;display:flex;gap:6px 16px;flex-wrap:wrap;margin:16px 0 0;padding:0;font-size:13px;font-weight:700;color:rgba(255,255,255,.92)}
+.demo-trust li::before{content:"✓";margin-right:6px;color:#8de3b8}
+.stage,.demo-plans,.demo-explore{margin:34px 0 0}
+.stage h2,.demo-plans h2,.demo-explore h2{margin:6px 0 4px;font:700 clamp(28px,4.4vw,40px)/1.02 var(--display)}.stage h2 em,.demo-explore h2 em{color:var(--coral)}
+.demo-explore p{margin:0;color:var(--muted)}.demo-more{text-align:center;font-weight:800}
+.demo-video,.demo-faq{margin:34px 0 0}
+.demo-video h2,.demo-faq h2{margin:6px 0 4px;font:700 clamp(28px,4.4vw,40px)/1.02 var(--display)}.demo-video h2 em,.demo-faq h2 em{color:var(--coral)}
+.demo-video p{margin:0;color:var(--muted)}
+.yt-box{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#0f1c38;box-shadow:var(--shadow-sm);aspect-ratio:var(--yt-ratio,16/9);width:100%;max-width:var(--yt-max,880px)}
+.yt-box iframe,.yt-box img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.yt-facade{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.yt-facade:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.yt-play{position:relative;width:72px;height:72px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.yt-cap{position:absolute;left:14px;bottom:12px;right:14px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.demo-faq details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-top:8px;padding:0 16px}
+.demo-faq summary{cursor:pointer;padding:15px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.demo-faq summary::-webkit-details-marker{display:none}.demo-faq summary::after{content:"+";color:var(--coral);font-size:20px;line-height:1}
+.demo-faq details[open] summary::after{content:"–"}
+.demo-faq details p{margin:0 0 15px;color:var(--muted)}
+.demo-final{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.demo-final .btn-wa{min-height:48px;padding:0 20px;border-radius:14px;background:#25d366;border-color:#25d366;color:#fff!important;font-weight:800;font-size:16px}.demo-final .btn-wa .ico{width:20px;height:20px;fill:#fff;color:#fff}
+.stage-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.stage-tab{display:grid;gap:2px;justify-items:center;padding:10px 4px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;transition:.2s}
+.stage-tab svg{width:18px;height:18px}.stage-tab span{font-weight:800;font-size:13px}.stage-tab small{color:var(--muted);font-size:11px;font-weight:700}
+.stage-tab.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--surface));box-shadow:0 6px 18px rgba(230,106,78,.2);transform:translateY(-2px)}
+.stage-tab.pc-premium.on{border-color:#c9a24a;background:linear-gradient(160deg,#16305e,#0c1b3a);color:#fff}.stage-tab.pc-premium.on small{color:rgba(255,255,255,.7)}
+.stage-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.stage-body.swap{animation:stageIn .45s ease}
+@keyframes stageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:760px){.stage-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.st-phone{position:relative;padding:26px 12px 14px;border-radius:32px;background:linear-gradient(160deg,#1a2c52,#0f1c38);box-shadow:var(--shadow)}
+.st-phone .row-card{margin:0}
+.st-live{position:absolute;top:7px;right:16px;display:inline-flex;gap:6px;align-items:center;color:rgba(255,255,255,.75);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.st-live i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.st-gal-title{color:rgba(255,255,255,.78);font-size:12px;font-weight:800;margin:14px 2px 7px}
+.st-photos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.st-photo{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center}
+.st-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.st-photo.lock{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07),rgba(255,255,255,.07) 6px,rgba(255,255,255,.14) 6px,rgba(255,255,255,.14) 12px);color:rgba(255,255,255,.55)}.st-photo.lock svg{width:16px;height:16px}
+.st-info{padding:18px;border:1.5px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.st-plan{display:flex;gap:10px;align-items:center}.st-plan small{display:block;color:var(--muted);font-size:11px;font-weight:700}.st-plan strong{font:700 26px/1 var(--display)}
+.st-price{margin-left:auto;font:800 28px/1 var(--body)}.st-price small{display:inline;font-size:12px;color:var(--muted)}
+.st-desc{margin:10px 0 0;color:var(--muted);font-size:14px}.st-next{margin:10px 0 0;color:var(--muted);font-size:12px}
+.st-info.pc-premium{border-color:#c9a24a}
+.plan-callout{margin:0 0 14px;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface-2)}
+.plan-callout .pcl-top{display:flex;align-items:center;gap:10px}.plan-callout small{display:block;color:var(--muted);font-size:11px;font-weight:700}.plan-callout strong{font:700 20px/1.1 var(--display)}
+.plan-callout .pc-cta{margin-left:auto}.plan-callout .st-chips{margin:10px 0 0}
+.plan-callout.pc-premium{background:linear-gradient(160deg,#16305e,#0c1b3a);border-color:#c9a24a;color:#fff}.plan-callout.pc-premium small{color:rgba(255,255,255,.7)}
+.plan-callout.pc-premium .st-chip.off{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}.plan-callout.pc-premium .st-chip.on{background:rgba(74,222,128,.16);color:#8de3b8}
+.demo-fab{position:fixed;right:14px;bottom:86px;z-index:40;display:inline-flex;gap:8px;align-items:center;padding:13px 18px;border-radius:99px;background:linear-gradient(90deg,var(--coral),#f08a5d);color:#fff!important;font-weight:800;font-size:14px;box-shadow:0 14px 34px rgba(230,106,78,.5);animation:fabPulse 2.8s ease-in-out infinite}
+.demo-fab svg{width:18px;height:18px}
+@keyframes fabPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body[data-view=perfil] .demo-fab,body[data-view=planos] .demo-fab{display:none}
+@media(min-width:721px){.demo-fab{bottom:24px;right:24px}}
+/* Vitrine: faixa "DEMONSTRAÇÃO" só nas fotos de exemplo; as páginas (ex.: Para empresas) ficam iguais às do guia real. */
+body.is-demo:not(.previa) :is(.cover,.row-media:not(.own),.mini-img,.sheet-gallery){position:relative;overflow:hidden}
+body.is-demo:not(.previa) :is(.cover,.row-media:not(.own),.mini-img,.sheet-gallery)::after{content:"DEMONSTRAÇÃO";position:absolute;left:0;right:0;bottom:0;padding:3px 0;text-align:center;background:rgba(16,36,72,.74);color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;pointer-events:none}
+body.is-demo:not(.previa) .row-media:not(.own)::after,body.is-demo:not(.previa) .mini-img::after{font-size:7.5px;letter-spacing:.06em}
+body.is-demo:not(.previa) .sheet-gallery::after{font-size:12px;padding:6px 0}
+body[data-view=perfil] .demo-bar,body[data-view=perfil] #demo-note{display:none}
+body.is-demo .sheet-gallery{position:relative}
+@media(max-width:900px){.plan-deck:not(.is-pick),.plan-deck.is-pick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:12px -14px 0;padding:8px 14px 14px;scrollbar-width:none}
+  .plan-deck::-webkit-scrollbar{display:none}.plan-card{flex:0 0 78%;scroll-snap-align:center}.deck-swipe{display:block}}
+@media(min-width:901px){.plan-deck:not(.is-pick){grid-template-columns:repeat(4,minmax(0,1fr))}.plan-deck.is-pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.stage-tab span{font-size:12px}.demo-hero{padding:24px 18px;border-radius:24px}.deck-head h3{font-size:23px}.plan-callout .pcl-top{flex-wrap:wrap}.plan-callout .pc-cta{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.plan-card.pc-premium::after,.demo-fab,.st-live i,.stage-body.swap{animation:none}}
+
+/* ===================== AUTOCADASTRO COM FOTOS ===================== */
+.foto-up{border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:0 0 14px;background:var(--surface)}
+.foto-up h4{margin:0 0 2px;font-size:15px}
+.foto-up p{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.4}
+.foto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.foto-item{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.foto-item img{width:100%;height:100%;object-fit:cover;display:block}
+.foto-item b{position:absolute;left:6px;top:6px;background:var(--coral);color:#fff;border-radius:99px;font-size:10px;padding:2px 8px;font-weight:800}
+.foto-item button{position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(16,36,72,.78);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.foto-add{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.foto-add[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.foto-add input{position:absolute;opacity:0;width:1px;height:1px}
+.foto-msg{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.foto-msg.err{color:#c0392b}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 
@@ -832,7 +1097,7 @@ input,select,textarea{font-size:16px}
       <span><strong class="brand-name" id="brand-name">Guia <em>Busca</em></strong><small id="brand-sub">Iracemápolis</small></span>
     </a>
     <div class="header-tools">
-      <span class="city-chip" data-icon="pin"><strong id="city-chip">Iracemápolis, SP</strong></span>
+      <div class="city-chip" id="city-wrap"><strong id="city-chip">Iracemápolis</strong></div>
       <button class="icon-btn" id="theme-toggle" type="button"></button>
     </div>
   </div>
@@ -842,8 +1107,8 @@ input,select,textarea{font-size:16px}
 <main class="wrap" id="view" aria-live="polite"></main>
 
 <footer>
-  <div><div class="footer-brand" id="footer-brand">Guia Busca</div><div id="footer-sub">Guia de empresas e serviços de Iracemápolis</div><div id="demo-note" class="demo-note" hidden>Dados de demonstração: empresas, telefones e fotos são fictícios.</div></div>
-  <div class="footer-links"><a href="#perfil" data-go="perfil">Sua empresa no guia</a><a href="privacidade.html">Privacidade</a><span id="source-note" hidden></span></div>
+  <div><div class="footer-brand" id="footer-brand">Guia Busca</div><div id="footer-sub">Guia de empresas e serviços de Iracemápolis</div><div id="demo-note" class="demo-note" hidden>Dados de demonstração: empresas, telefones e fotos são ilustrativos.</div></div>
+  <div class="footer-links"><a href="#perfil" data-go="perfil">Sua empresa no guia</a><a href="#planos" data-go="planos">Planos e preços</a><a href="#formalizar" data-go="formalizar">Formalize seu negócio</a><button type="button" class="footer-modo" data-setmodo="rapido">⚡ Voltar à busca rápida</button><a href="privacidade.html">Privacidade</a><span id="source-note" hidden></span></div>
 </footer>
 
 <div class="veil" id="veil" hidden>
@@ -851,8 +1116,24 @@ input,select,textarea{font-size:16px}
 </div>
 
 <script type="module">
-import { carregarNegocios, carregarConteudo, registrarContato, urlFoto, enviarCadastro } from './ira-data.js';
-import { BRAND, CATEGORIAS, INTENCOES, PLANOS, PERIODOS, precoPeriodo, MENSAGENS_CLIENTE_PADRAO, preencherMensagem, SINONIMOS, MODO_DEMO, BUSCAS_POPULARES } from './config.js';
+import { carregarNegocios, carregarConteudo, registrarContato, registrarVisita, registrarBusca, urlFoto, normalizar, enviarCadastro, TIPOS_NEGOCIO, cnpjValido, formatarCnpj, soDigitos } from './ira-data.js';
+import { BRAND, CIDADES, CATEGORIAS, INTENCOES, PLANOS, PERIODOS, precoPeriodo, MENSAGENS_CLIENTE_PADRAO, preencherMensagem, SINONIMOS, MODO_DEMO, BUSCAS_POPULARES } from './config.js';
+import * as CFG from './config.js';
+// Vitrine (só aparece no modo demonstração). Tudo opcional: preencha VITRINE no config.js para ligar o vídeo.
+const VITRINE = { video: '', videoRatio: '16/9', lancamento: '01/01/2027', ...(CFG.VITRINE || {}) };
+
+/* Prévia da ficha no cadastro: a página abre a si mesma num quadro (?previa=1) e mostra a ficha REAL da empresa,
+   com os dados e as fotos que o cliente digitou. Nada é gravado nem contado nesse modo. */
+const PREVIA = new URLSearchParams(location.search).has('previa');
+const PREVIA_ID = '__previa';
+let PREVIA_FOTOS = [];
+const previaPlaceholder = (i) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#17396b'/><stop offset='1' stop-color='#102448'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><g fill='none' stroke='#f4a488' stroke-width='10' stroke-linejoin='round' transform='translate(305 150) scale(3.1)'><path d='M32 52s14-12.2 14-24a14 14 0 1 0-28 0c0 11.8 14 24 14 24Z'/></g><circle cx='400' cy='233' r='22' fill='#f4a488'/><text x='400' y='520' text-anchor='middle' font-family='sans-serif' font-size='34' fill='#fff' opacity='.8'>Sua foto ${i + 1}</text></svg>`)}`;
+/* Foto ainda não publicada (404): mostra uma imagem neutra em vez do ícone de imagem quebrada. */
+document.addEventListener('error', (ev) => {
+  const t = ev.target;
+  if (t && t.tagName === 'IMG' && !t.dataset.semFoto && /(^|\/)images\//.test(t.getAttribute('src') || '')) { t.dataset.semFoto = '1'; t.addEventListener('load', () => t.classList.remove('broken'), { once: true }); t.src = previaPlaceholder(0); }
+}, true);
+const fotoSrc = (e, i) => (e.id === PREVIA_ID ? (PREVIA_FOTOS[i] || previaPlaceholder(i)) : urlFoto(e.id, i, e.ver));
 
 /* ==========================================================================
    ÍCONES
@@ -903,6 +1184,7 @@ const icon = (name, cls = '') => FILLED[name]
   ? `<svg class="ico ico-fill ico-${name} ${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${FILLED[name]}"/></svg>`
   : `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || PATHS.sparkle}</svg>`;
 PATHS.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>';
+PATHS.camera='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
 PATHS.gift='<path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/>';
 
 /* ==========================================================================
@@ -946,6 +1228,11 @@ const fullAddress = (e) => [e.end, e.bairro, `${BRAND.city}-${BRAND.uf}`].filter
 const hasWa = (e) => e.waBtn !== false && digits(e.wa).length >= 12;
 const fmtPhone = (v) => { let d = digits(v); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return String(v || ''); };
 const waNum = (e) => (!hasWa(e) && digits(e.wa).length >= 12) ? fmtPhone(e.wa) : '';
+const avisoCadastroWA = () => {
+  if (!BRAND.whatsapp) return '';
+  const link = `https://wa.me/${digits(BRAND.whatsapp)}?text=${encodeURIComponent(`Olá! Acabei de cadastrar "${state.nomeEnviado || 'minha empresa'}" no ${BRAND.name} ${BRAND.city}. Podem confirmar?`)}`;
+  return `<p style="margin-top:10px"><a class="primary" href="${link}" target="_blank" rel="noopener">Avisar no WhatsApp e agilizar</a></p>`;
+};
 const guideLink = (text) => BRAND.whatsapp ? `https://wa.me/${digits(BRAND.whatsapp)}?text=${encodeURIComponent(text)}` : BRAND.email ? `mailto:${BRAND.email}?subject=${encodeURIComponent(`${BRAND.name}: ${text.slice(0, 60)}`)}&body=${encodeURIComponent(text)}` : '';
 const clientMessage = (e) => {
   const cfg = CONTENT.configuracoes || {};
@@ -966,9 +1253,27 @@ let COMPANIES = [];
 let CONTENT = { novidades: [], plantoes: [], configuracoes: {} };
 let current = null, galleryIndex = 0, lastFocus = null;
 
-const state = { origem: '', prefill: null, plano: 'gratis', periodo: 1, view: 'inicio', q: '', cat: '', intent: '', bairro: '', geo: null, geoStatus: '', sent: false, error: false, favs: new Set() };
+const state = { origem: '', prefill: null, plano: 'destaque', stage: 'gratis', periodo: 1, view: 'inicio', q: '', cat: '', intent: '', bairro: '', geo: null, geoStatus: '', sent: false, error: false, favs: new Set() };
 try { state.favs = new Set(JSON.parse(store.get('favs', '[]'))); } catch {}
 const saveFavs = () => store.set('favs', JSON.stringify([...state.favs]));
+
+/* Modo de uso no celular: "rapido" (busca urgente) ou "completo". No computador é sempre completo. */
+const mqMobile = matchMedia('(max-width:720px)');
+state.modo = store.get('modo', 'rapido') === 'completo' ? 'completo' : 'rapido';
+const modoAtual = () => (mqMobile.matches ? state.modo : 'completo');
+const isQuick = () => modoAtual() === 'rapido';
+
+/* Cidades: a primeira de CIDADES é a padrão (empresas sem cidade pertencem a ela). */
+const cidadeById = (id) => CIDADES.find((c) => c.id === id) || CIDADES[0];
+const cidadeDe = (e) => e.cidade || CIDADES[0].id;   // empresa sem cidade = cidade padrão; cidade desconhecida não aparece em lugar nenhum
+let ALL_COMPANIES = [];
+function cidadeInicial() {
+  try { const q = new URLSearchParams(location.search).get('cidade'); if (q && CIDADES.some((c) => c.id === q)) return q; } catch {}
+  const salva = store.get('cidade', '');
+  return CIDADES.some((c) => c.id === salva) ? salva : CIDADES[0].id;
+}
+state.cidade = cidadeInicial();
+{ const c = cidadeById(state.cidade); BRAND.city = c.nome; BRAND.uf = c.uf; }
 
 /* ==========================================================================
    BUSCA INTELIGENTE
@@ -1082,8 +1387,8 @@ function askLocation() {
   if (!navigator.geolocation) { state.geoStatus = 'indisponivel'; return; }
   state.geoStatus = 'pedindo';
   navigator.geolocation.getCurrentPosition(
-    (pos) => { state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude }; state.geoStatus = 'ok'; if (state.view === 'buscar') paintResults(); },
-    () => { state.geoStatus = 'negado'; if (state.view === 'buscar') paintResults(); },
+    (pos) => { state.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude }; state.geoStatus = 'ok'; if ($('#results-area')) paintResults(); },
+    () => { state.geoStatus = 'negado'; if ($('#results-area')) paintResults(); },
     { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
   );
 }
@@ -1126,19 +1431,22 @@ const filterChips = () => `<div class="chip-row" role="group" aria-label="Quando
 </div>`;
 
 /* Card do Grid: Limpo (sem miniaturas na tela inicial / busca) */
+/* Vitrine: marca as empresas de exemplo como ilustrativas (a prévia do cadastro do próprio cliente fica de fora). */
+const ilus = (e) => MODO_DEMO && e.id !== PREVIA_ID && e.id !== 'preview' ? '<span class="ilus-tag" title="Empresa fictícia, só para demonstração">Ilustrativa</span>' : '';
+const ilusNote = (e) => MODO_DEMO && e.id !== PREVIA_ID && e.id !== 'preview' ? '<div class="ilus-note">Empresa ilustrativa: dados fictícios, só para demonstrar como o seu perfil pode ficar.</div>' : '';
 function card(e, eager = false) {
   const s = status(e);
   const fav = state.favs.has(e.id);
-  const tag = e.plan === 'premium' ? 'Premium' : e.plan === 'destaque' ? 'Destaque' : e.cat;
+  const tag = MODO_DEMO ? (PLANOS[e.plan]?.label || e.plan) : (e.plan === 'premium' ? 'Premium' : e.plan === 'destaque' ? 'Destaque' : e.cat);
+  const tagClass = e.plan === 'premium' ? 'premium' : '';
 
   return `<article class="business-card">
     <button class="cover" data-open="${esc(e.id)}" aria-label="Abrir perfil de ${esc(e.name)}">
       <img loading="${eager ? 'eager' : 'lazy'}" alt="${esc(e.name)}" src="${urlFoto(e.id, 0, e.ver)}">
-      <span class="badge ${e.plan === 'premium' ? 'premium' : ''}">${esc(tag)}</span>
-      ${e.verified ? `<span class="badge verified">${icon('check')} Verificado</span>` : ''}
     </button>
     <button class="save" data-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos:' : 'Salvar nos favoritos:'} ${esc(e.name)}">${icon('heart')}</button>
     <div class="card-body">
+      <div class="card-badges"><span class="badge ${tagClass}">${esc(tag)}</span>${ilus(e)}${e.verified ? `<span class="badge verified">${icon('check')} Verificado</span>` : ''}</div>
       <h3>${esc(e.name)}</h3>
       <div class="card-meta">${ratingLabel(e)}<span>·</span><span>${esc(e.cat)}</span></div>
       <div class="open-status ${s.on ? '' : 'closed'}"><span class="dot"></span>${esc(s.on ? 'Aberto agora' : s.text)}</div>
@@ -1168,29 +1476,32 @@ function rowCard(e, opt = {}) {
   const fav = state.favs.has(e.id);
   const wa = opt.wa ?? hasWa(e);
   const prem = e.plan === 'premium', dest = e.plan === 'destaque';
-  const ribbon = prem ? `<span class="rbadge rb-premium">★ Premium</span>` : dest ? `<span class="rbadge rb-destaque">Destaque</span>` : '';
-  const thumb = opt.preview
-    ? `<span class="row-thumb ph">${icon('store')}</span>`
+  const ribbon = MODO_DEMO ? `<span class="rbadge rb-demo">${esc(PLANOS[e.plan]?.label || e.plan)}</span>` : (prem ? `<span class="rbadge rb-premium">★ Premium</span>` : dest ? `<span class="rbadge rb-destaque">Destaque</span>` : '');
+  const inert = opt.preview || opt.static;
+  const thumb = (opt.preview && !opt.static)
+    ? (opt.foto ? `<img class="row-thumb" alt="" src="${opt.foto}">` : `<span class="row-thumb ph">${icon('store')}</span>`)
     : `<img class="row-thumb" loading="lazy" alt="" src="${urlFoto(e.id, 0, e.ver)}">`;
-  const dist = !opt.preview && distOf(e) != null ? ` · <span class="dist">${fmtDist(distOf(e))}</span>` : '';
-  return `<article class="row-card plan-${esc(e.plan)}${opt.preview ? ' is-preview' : ''}">
-    ${opt.preview ? '' : `<button class="row-open" data-open="${esc(e.id)}" aria-label="Abrir ficha de ${esc(e.name)}"></button>`}
+  const tempo = (km) => { const a = Math.max(1, Math.round(km * 12)); return km <= 1.5 ? ` · ${a} min a pé` : ` · ${Math.max(1, Math.round(km * 4))} min de bike`; };
+  const dist = !inert && distOf(e) != null ? ` · <span class="dist">${fmtDist(distOf(e))}${isQuick() ? tempo(distOf(e)) : ''}</span>` : '';
+  return `<article class="row-card plan-${esc(e.plan)}${inert ? ' is-preview' : ''}">
+    ${inert ? '' : `<button class="row-open" data-open="${esc(e.id)}" aria-label="Abrir ficha de ${esc(e.name)}"></button>`}
     <div class="row-top">
-      <div class="row-media">${thumb}${ribbon}</div>
+      <div class="row-media${opt.preview && !opt.static ? ' own' : ''}">${thumb}</div>
       <div class="row-body">
-        <h3>${esc(e.name)}${e.verified ? `<span class="vcheck" title="Perfil verificado">${icon('check')}</span>` : ''}</h3>
+        <div class="row-badges">${ribbon}${ilus(e)}${e.verified ? '<span class="row-verified">✓ Perfil verificado</span>' : ''}</div>
+        <h3>${esc(e.name)}</h3>
         <div class="row-sub">${ratingLabel(e)}</div>
-        <div class="row-sub">${esc(e.cat)} · ${esc(e.bairro || BRAND.city)}${dist}</div>
+        <div class="row-sub">${esc(e.cat)} · ${esc(e.bairro || BRAND.city)}${dist}${selosTipo(e) ? ' ' + selosTipo(e) : ''}</div>
         <div class="open-status ${s.on ? '' : 'closed'}"><span class="dot"></span>${esc(s.text)}</div>
       </div>
-      ${opt.preview ? '' : `<button class="row-fav save" data-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos:' : 'Salvar nos favoritos:'} ${esc(e.name)}">${icon('heart')}</button>`}
+      ${inert ? '' : `<button class="row-fav save" data-fav="${esc(e.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos:' : 'Salvar nos favoritos:'} ${esc(e.name)}">${icon('heart')}</button>`}
     </div>
     ${chipsOf(e) ? `<div class="row-chips">${chipsOf(e)}</div>` : ''}
     <div class="row-actions">
-      ${!wa && (opt.preview ? opt.num : waNum(e)) ? `<span class="ra ra-num">${icon('whatsapp')}<span>${esc(opt.preview ? opt.num : waNum(e))}</span></span>` : ''}
-      ${wa ? `<a class="ra ra-wa" ${opt.preview ? '' : `data-track="whatsapp" data-id="${esc(e.id)}" href="${links.wa(e)}" target="_blank" rel="noopener"`}>${icon('whatsapp')}<span>WhatsApp</span></a>` : ''}
-      <a class="ra" ${opt.preview ? '' : `data-track="ligar" data-id="${esc(e.id)}" href="${links.tel(e)}"`}>${icon('phone')}<span>Ligar</span></a>
-      <a class="ra ra-rota" aria-label="Como chegar" ${opt.preview ? '' : `href="${links.maps(e)}" target="_blank" rel="noopener"`}>${GMAPS}<span>Rota</span></a>
+      ${!wa && (inert && opt.num ? opt.num : waNum(e)) ? `<span class="ra ra-num">${icon('whatsapp')}<span>${esc(inert && opt.num ? opt.num : waNum(e))}</span></span>` : ''}
+      ${wa ? `<a class="ra ra-wa" ${inert ? '' : `data-track="whatsapp" data-id="${esc(e.id)}" href="${links.wa(e)}" target="_blank" rel="noopener"`}>${icon('whatsapp')}<span>WhatsApp</span></a>` : ''}
+      <a class="ra" ${inert ? '' : `data-track="ligar" data-id="${esc(e.id)}" href="${links.tel(e)}"`}>${icon('phone')}<span>Ligar</span></a>
+      <a class="ra ra-rota" aria-label="Como chegar" ${inert ? '' : `href="${links.maps(e)}" target="_blank" rel="noopener"`}>${GMAPS}<span>Rota</span></a>
     </div>
   </article>`;
 }
@@ -1198,10 +1509,10 @@ function rowCard(e, opt = {}) {
 /* Cartão pequeno para o carrossel de destaques da página inicial */
 function miniCard(e) {
   const s = status(e);
-  const label = e.plan === 'premium' ? '★ Premium' : 'Destaque';
+  const label = MODO_DEMO ? (PLANOS[e.plan]?.label || e.plan) : (e.plan === 'premium' ? '★ Premium' : 'Destaque');
   return `<button class="mini-card" data-open="${esc(e.id)}" aria-label="Abrir ficha de ${esc(e.name)}">
-    <span class="mini-img"><img loading="lazy" alt="" src="${urlFoto(e.id, 0, e.ver)}"><span class="rbadge ${e.plan === 'premium' ? 'rb-premium' : 'rb-destaque'}">${label}</span></span>
-    <span class="mini-body"><strong>${esc(e.name)}${e.verified ? `<span class="vcheck">${icon('check')}</span>` : ''}</strong>
+    <span class="mini-img"><img loading="lazy" alt="" src="${urlFoto(e.id, 0, e.ver)}"></span>
+    <span class="mini-body"><span class="mini-badges"><span class="rbadge ${MODO_DEMO ? 'rb-demo' : (e.plan === 'premium' ? 'rb-premium' : 'rb-destaque')}">${label}</span>${ilus(e)}${e.verified ? '<span class="row-verified">✓ Verificado</span>' : ''}</span><strong>${esc(e.name)}</strong>
     <small>${esc(e.cat)} · ${esc(e.bairro || BRAND.city)}</small>
     <span class="open-status ${s.on ? '' : 'closed'}"><span class="dot"></span>${esc(s.on ? 'Aberto agora' : s.text)}</span></span>
   </button>`;
@@ -1229,7 +1540,7 @@ function sectionHead(title, sub, go = 'buscar') {
 function globalSearch({ button = true } = {}) {
   return `<div class="global-search">
     <label for="global-q"><span class="sr">Buscar empresa, serviço ou categoria</span><span class="gs-icon">${icon('search')}</span></label>
-    <input id="global-q" type="search" autocomplete="off" placeholder="Buscar farmácia, salão…" value="${esc(state.q)}">
+    <input id="global-q" type="search" autocomplete="off" placeholder="Buscar em ${esc(BRAND.city)}…" value="${esc(state.q)}">
     ${button ? '<button class="btn-go" data-go="buscar" type="button">Buscar</button>' : ''}
   </div>`;
 }
@@ -1307,12 +1618,12 @@ function emergencyPanel() {
   const total = COMPANIES.filter((e) => e.emergency).length;
   const plantoes = (CONTENT.plantoes || []).filter((p) => p.ativo !== false);
   return `<div class="panel emergency">
-    <div class="panel-head"><div><h3>Plantão &amp; emergência</h3><p>Quando não dá para esperar, comece por aqui.</p></div>${icon('siren')}</div>
-    ${plantoes.map((p) => `<button class="plantao-card" data-intent="emergencia">
+    <div class="panel-head"><div><h3>Emergência e serviços públicos</h3><p>Contatos oficiais para atendimento urgente. Toque para ligar.</p></div>${icon('siren')}</div>
+    ${plantoes.map((p) => `<a class="plantao-card" href="tel:${esc(p.telefone || '')}" aria-label="Ligar para ${esc(p.titulo)}">
       <span class="plantao-icon">${icon(p.icon || 'siren')}</span>
-      <span class="txt"><strong>${esc(p.titulo)}</strong><small>${esc(p.texto)}</small></span>
+      <span class="txt"><strong>${esc(p.titulo)}</strong><small>${esc(p.texto)}${p.numero ? ` · <b>${esc(p.numero)}</b>` : ''}</small></span>
       <span class="arrow-link" aria-hidden="true">→</span>
-    </button>`).join('')}
+    </a>`).join('')}
     ${total ? `<div class="emergency-count">${total} ${total === 1 ? 'empresa marcada' : 'empresas marcadas'} para atendimento especial.</div>` : ''}
   </div>`;
 }
@@ -1322,10 +1633,36 @@ function newsView() {
   return `<div class="news-grid">${items.map((n) => `<article class="news-card"><span class="eyebrow">${esc(n.tag || 'Novidade')}</span><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p></article>`).join('')}</div>`;
 }
 
+const modoToggle = () => `<div class="modo-toggle" role="group" aria-label="Versão do guia"><button type="button" data-setmodo="rapido" aria-pressed="${state.modo === 'rapido'}">${icon('search')}Busca rápida</button><button type="button" data-setmodo="completo" aria-pressed="${state.modo === 'completo'}">Versão completa</button></div>`;
+
+function storiesRail() {
+  const abertas = COMPANIES.filter((e) => status(e).on);
+  const lista = sortCompanies(abertas).slice(0, 12);
+  if (!lista.length) return '';
+  return `<div class="stories-head"><span>Aberto agora</span><button type="button" class="section-link" data-intent="aberto">${abertas.length} ›</button></div>
+  <div class="stories" role="list">${lista.map((e) => `<button class="story" role="listitem" data-open="${esc(e.id)}" aria-label="${esc(e.name)}, aberto agora"><span class="story-ring plan-${esc(e.plan)}"><img loading="lazy" alt="" src="${urlFoto(e.id, 0, e.ver)}"></span><span class="story-name">${esc(e.name)}</span></button>`).join('')}</div>`;
+}
+
+function quickHome() {
+  return `${demoVitrine()}${modoToggle()}${globalSearch({ button: false })}
+  <div class="chip-row quick-intents" role="group" aria-label="Atalhos rápidos">${['perto', 'delivery', 'emergencia', 'entregagratis'].map((id) => INTENCOES.find((x) => x.id === id)).filter(Boolean).map((x) => `<button class="filter-chip filter-${x.id}" data-intent="${x.id}" aria-pressed="${state.intent === x.id}">${emo(x.id)}<span>${esc(x.label)}</span></button>`).join('')}</div>
+  ${storiesRail()}
+  <div class="chip-row quick-cats" role="group" aria-label="Filtrar por categoria"><button class="cat-chip" data-clear-cat aria-pressed="${!state.cat}"><span>Tudo</span></button>${CATEGORIAS.map((c) => `<button class="cat-chip" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${emo(c.id)}${esc(c.nome)}</button>`).join('')}</div>
+  <div class="quick-bairro"><label class="sr" for="f-bairro">Filtrar por bairro</label><select id="f-bairro"><option value="">Todos os bairros</option>${bairros().map((b) => `<option ${state.bairro === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>${(state.q || state.cat || state.intent || state.bairro) ? `<button class="filter-chip filter-clear" data-clear-quick>${icon('x')}<span>Limpar</span></button>` : ''}</div>
+  <section class="section quick-results" style="padding-top:4px"><div id="results-area">${resultsArea()}</div></section>`;
+}
+
 function homeView() {
+  if (COMPANIES.length && isQuick()) return quickHome();
+  // Antes das primeiras empresas entrarem (lançamento do piloto): convida em vez de mostrar seções vazias.
+  if (!COMPANIES.length) {
+    return `${heroView()}
+    <section class="section"><div class="empty" style="padding:34px 20px">${icon('store')}<br><strong>Estamos montando o guia de ${esc(BRAND.city)}.</strong><br>As primeiras empresas entram no ar nos próximos dias. Quer aparecer entre as primeiras? O cadastro é grátis e leva 2 minutos.
+      <div class="empty-actions"><button class="primary" data-go="perfil">${icon('store')} Cadastrar minha empresa</button></div></div></section>`;
+  }
   const featured = COMPANIES.filter((e) => e.plan === 'premium' || e.plan === 'destaque').slice(0, 6);
   const shown = featured.length ? featured : filtered().slice(0, 6);
-  return `${heroView()}
+  return `${demoVitrine()}${modoToggle()}${heroView()}
     <section class="section"><div class="section-head"><div><h2>Explore por <em>categoria</em></h2><p>Do essencial ao especial, tudo organizado.</p></div></div>${categoryTiles()}</section>
     <section class="section">${sectionHead('Escolha pelo que você precisa', 'Atalhos rápidos para resolver o dia.')}${intentTiles()}</section>
     ${bannersView()}
@@ -1336,7 +1673,7 @@ function homeView() {
 }
 
 function searchView() {
-  return `${globalSearch({ button: false })}
+  return `${modoToggle()}${globalSearch({ button: false })}
   <section class="section" style="padding-top:8px">
     ${filterChips()}
     <div id="results-area">${resultsArea()}</div>
@@ -1374,6 +1711,16 @@ function resultsArea() {
 function paintResults() {
   const area = $('#results-area');
   if (area) area.innerHTML = resultsArea();
+  agendarRegistroBusca();
+}
+
+/* Métrica do piloto: depois que a pessoa para de digitar, guarda o termo e se houve resultado. */
+let timerBusca;
+function agendarRegistroBusca() {
+  clearTimeout(timerBusca);
+  const q = state.q.trim();
+  if (q.length < 3) return;
+  timerBusca = setTimeout(() => registrarBusca(q, filtered().length), 1800);
 }
 
 function favoritesView() {
@@ -1385,23 +1732,242 @@ function favoritesView() {
   </section>`;
 }
 
+/* ==========================================================================
+   PLANOS: cartões, comparação e vitrine de vendas (demonstração)
+   ========================================================================== */
+const ORDEM = Object.keys(PLANOS);
+const PLANO_RECOMENDADO = 'destaque';
+const SVG_LOCK = '<svg class="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const SVG_CROWN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+const SVG_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const SVG_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const PLANO_ICO = { gratis: icon('store'), presenca: SVG_EYE, destaque: SVG_STAR, premium: SVG_CROWN };
+const PLANO_FITA = { destaque: 'Mais escolhido', premium: 'Vitrine completa' };
+const FEAT_CURTAS = [
+  ['descricao', 'Descrição e serviços'],
+  ['whatsapp', 'Botão de WhatsApp direto'],
+  ['instagram', 'Botão do Instagram'],
+  ['entrega', 'Delivery, retirada e orçamento'],
+  ['selo', 'Selo Verificado'],
+  ['prioridadeListas', 'Aparece antes nas listas'],
+  ['facebook', 'Botão do Facebook'],
+  ['metricas', 'Métricas de contatos'],
+  ['site', 'Botão do site da empresa'],
+  ['prioridadeHome', 'Destaque na página inicial'],
+  ['banners', 'Banners e novidades'],
+  ['relatorio', 'Relatório avançado']
+];
+const temRec = (id, f) => !!PLANOS[id]?.features?.[f];
+const planoMin = (f) => ORDEM.find((id) => temRec(id, f)) || 'premium';
+const ganhosDe = (id) => { const prev = ORDEM[ORDEM.indexOf(id) - 1]; return FEAT_CURTAS.filter(([f]) => temRec(id, f) && !(prev && temRec(prev, f))); };
+const faltasDe = (id, n = 2) => FEAT_CURTAS.filter(([f]) => !temRec(id, f)).slice(0, n);
+const fotosTxt = (id) => (PLANOS[id].photos === 1 ? '1 foto' : `Até ${PLANOS[id].photos} fotos`);
+const precoCurto = (id) => (PLANOS[id].price ? brl(PLANOS[id].price).replace(',00', '') : 'Grátis');
+const submitLabel = (id) => (id === 'gratis' ? 'Enviar cadastro grátis →' : `Quero o plano ${PLANOS[id].label} →`);
+
+function planCardHTML(id, opt = {}) {
+  const p = PLANOS[id], prev = PLANOS[ORDEM[ORDEM.indexOf(id) - 1]];
+  const on = !!opt.pick && state.plano === id;
+  const ganhos = ganhosDe(id);
+  const rows = [`<li class="y">${icon('check')}<span>${fotosTxt(id)}</span></li>`];
+  if (!prev) rows.push(`<li class="y">${icon('check')}<span>Nome, endereço, telefone e horário</span></li>`, `<li class="y">${icon('check')}<span>WhatsApp aparece só como número</span></li>`);
+  else rows.push(`<li class="y all">${icon('check')}<span>Tudo do ${esc(prev.label)}, e mais:</span></li>`);
+  ganhos.slice(0, 5).forEach(([, l]) => rows.push(`<li class="y">${icon('check')}<span>${l}</span></li>`));
+  faltasDe(id).forEach(([f, l]) => rows.push(`<li class="n">${SVG_LOCK}<span>${l}</span><em>${esc(PLANOS[planoMin(f)].label)}</em></li>`));
+  const preco = p.price
+    ? `<span class="pc-price"><b>${precoCurto(id)}</b><small>/mês</small></span><span class="pc-day">só ${brl(precoPeriodo(id, 1).porDia)} por dia</span>`
+    : '<span class="pc-price"><b>Grátis</b></span><span class="pc-day">para sempre, sem cartão</span>';
+  const body = `${PLANO_FITA[id] ? `<span class="pc-fita">${PLANO_FITA[id]}</span>` : ''}
+    <span class="pc-head"><span class="pc-ico">${PLANO_ICO[id]}</span><span class="pc-name">${esc(p.label)}</span></span>
+    ${preco}<span class="pc-desc">${esc(p.description)}</span>
+    <ul class="pc-list">${rows.join('')}</ul>`;
+  if (opt.pick) return `<label class="plan-card pc-${id}${on ? ' on' : ''}" data-card="${id}"><input class="pc-input" type="radio" name="r-plano" value="${id}" ${on ? 'checked' : ''}>${body}<span class="pc-sel">${icon('check')}</span></label>`;
+  return `<article class="plan-card pc-${id}">${body}<button type="button" class="pc-cta" data-pick-plan="${id}">${id === 'gratis' ? 'Começar grátis' : `Quero o ${esc(p.label)}`}</button></article>`;
+}
+
+const planDeckHTML = (opt = {}) => `<div class="plan-deck${opt.pick ? ' is-pick' : ''}" ${opt.pick ? 'role="radiogroup" aria-label="Escolha seu plano"' : 'role="list"'}>${ORDEM.map((id) => planCardHTML(id, opt)).join('')}</div>
+  <p class="deck-swipe" aria-hidden="true">Deslize para comparar os planos →</p>`;
+
+function planCompareHTML() {
+  const cell = (ok) => (ok ? `<td class="y">${icon('check')}</td>` : '<td class="n">—</td>');
+  const head = ORDEM.map((id) => `<th class="pc-${id}${id === 'destaque' ? ' rec' : ''}"><span>${esc(PLANOS[id].label)}</span><small>${precoCurto(id)}${PLANOS[id].price ? '/mês' : ''}</small></th>`).join('');
+  const rows = [
+    `<tr><th scope="row">Fotos</th>${ORDEM.map((id) => `<td class="t">${PLANOS[id].photos}</td>`).join('')}</tr>`,
+    `<tr><th scope="row">Nome, endereço, telefone e horário</th>${ORDEM.map(() => cell(true)).join('')}</tr>`,
+    ...FEAT_CURTAS.map(([f, l]) => `<tr><th scope="row">${l}</th>${ORDEM.map((id) => cell(temRec(id, f))).join('')}</tr>`)
+  ].join('');
+  return `<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function planosView() {
+  const maxDesc = Math.max(...PERIODOS.map((o) => o.desconto || 0));
+  return `${globalSearch()}
+  <section class="section planos" style="padding-top:26px">
+    <span class="eyebrow">Para empresas locais</span>
+    <div class="section-head"><div><h2>Escolha como sua empresa vai <em>aparecer</em></h2><p>Do perfil grátis à vitrine completa. Quanto mais completo o plano, mais fácil de ser escolhido por quem está procurando.${maxDesc ? ` Planos de 3, 6 meses e 1 ano têm até ${maxDesc}% de desconto.` : ''}</p></div></div>
+    ${planDeckHTML({ cta: true })}
+    <h3 class="cmp-title">Compare em detalhes</h3>
+    ${planCompareHTML()}
+    <div class="faq">
+      <details><summary>Como funciona o pagamento?</summary><p>Nada é cobrado pelo site. Depois do cadastro, nossa equipe fala com você pelo WhatsApp, confirma o plano e combina o pagamento.</p></details>
+      <details><summary>Posso começar grátis e mudar depois?</summary><p>Pode. O plano Gratuito não tem prazo. Quando quiser mostrar mais, é só pedir a mudança de plano pelo WhatsApp.</p></details>
+      <details><summary>Preciso ter CNPJ?</summary><p>Não. Autônomos e MEI também entram no guia. <a href="#formalizar" data-go="formalizar">Veja como formalizar seu negócio</a>.</p></details>
+    </div>
+  </section>`;
+}
+
+/* Vitrine de vendas (só na demonstração) */
+const demoBase = () => COMPANIES.find((e) => e.plan === 'premium' && e.site && e.social?.instagram) || COMPANIES.find((e) => e.plan === 'premium') || COMPANIES[0];
+function asPlan(e, id) {
+  const f = PLANOS[id].features || {};
+  return { ...e, plan: id, planLabel: PLANOS[id].label, waBtn: !!f.whatsapp, verified: !!f.selo,
+    social: { ...(f.instagram && e.social?.instagram ? { instagram: e.social.instagram } : {}), ...(f.facebook && e.social?.facebook ? { facebook: e.social.facebook } : {}) },
+    site: f.site ? e.site : '', services: f.descricao ? e.services : [], desc: f.descricao ? e.desc : '',
+    delivery: f.entrega ? e.delivery : false, ret: f.entrega ? e.ret : false, orc: f.entrega ? e.orc : false, photos: Math.min(e.photos, PLANOS[id].photos) };
+}
+const chipsPlano = (id, lista) => lista.map(([k, l]) => (temRec(id, k) ? `<span class="st-chip on">${icon('check')}${l}</span>` : `<span class="st-chip off">${SVG_LOCK}${l}<em>${esc(PLANOS[planoMin(k)].label)}+</em></span>`)).join('');
+
+function stageBody(id) {
+  const base = demoBase(); if (!base) return '';
+  const p = PLANOS[id], e = asPlan(base, id), total = PLANOS.premium.photos, next = PLANOS[p.proximo];
+  const fotos = Array.from({ length: total }, (_, i) => (i < e.photos ? `<span class="st-photo"><img loading="lazy" alt="" src="${urlFoto(base.id, i, base.ver)}"></span>` : `<span class="st-photo lock">${SVG_LOCK}</span>`)).join('');
+  const lista = [['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['site', 'Site'], ['selo', 'Selo verificado'], ['prioridadeListas', 'Aparece antes'], ['entrega', 'Delivery e orçamento'], ['descricao', 'Descrição']];
+  return `<div class="st-phone"><i class="pp-notch"></i><span class="st-live"><i></i>Assim o cliente vê</span>${rowCard(e, { static: true })}
+      <div class="st-gal-title">${e.photos} de ${total} fotos liberadas</div><div class="st-photos">${fotos}</div></div>
+    <div class="st-info pc-${id}"><div class="st-plan"><span class="st-ico">${PLANO_ICO[id]}</span><div><small>Plano</small><strong>${esc(p.label)}</strong></div><div class="st-price">${precoCurto(id)}${p.price ? '<small>/mês</small>' : ''}</div></div>
+      <p class="st-desc">${esc(p.description)}</p><div class="st-chips">${chipsPlano(id, lista)}</div>
+      <button type="button" class="pc-cta" data-pick-plan="${id}">${id === 'gratis' ? 'Começar grátis →' : `Quero o plano ${esc(p.label)} →`}</button>
+      ${next ? `<p class="st-next">Quer mais? No <b>${esc(next.label)}</b> você ganha: ${esc(next.novidades.join(', '))}.</p>` : '<p class="st-next">Este é o plano mais completo do guia.</p>'}</div>`;
+}
+
+let stageTimer = null;
+function setStage(id, auto) {
+  state.stage = id; if (!auto) clearInterval(stageTimer);
+  $$('.stage-tab').forEach((b) => { const on = b.dataset.stage === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const body = $('#stage-body'); if (!body) return;
+  body.innerHTML = stageBody(id);
+  body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+}
+function stageAuto() {
+  clearInterval(stageTimer);
+  if (!MODO_DEMO || !$('#stage-body') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  stageTimer = setInterval(() => {
+    if (!$('#stage-body')) return clearInterval(stageTimer);
+    if (document.hidden || !$('#veil').hidden) return;
+    setStage(ORDEM[(ORDEM.indexOf(state.stage) + 1) % ORDEM.length], true);
+  }, 3800);
+}
+
+const origemEnvio = () => { const o = state.prefill?.origem || state.origem || ''; return MODO_DEMO && o !== 'reivindicacao' ? `vitrine${o ? '-' + o : ''}` : o; };
+const ytId = (v) => { const t = String(v || '').trim(); if (/^[\w-]{11}$/.test(t)) return t; const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; };
+
+function videoSection() {
+  const id = ytId(VITRINE.video); if (!id) return '';
+  const ratio = String(VITRINE.videoRatio || '16/9'), [a, b] = ratio.split('/').map(Number), vertical = a && b && a < b;
+  return `<section class="demo-video"><span class="eyebrow">Veja em 1 minuto</span><h2>Como o ${esc(BRAND.name)} <em>coloca sua empresa</em> na frente de quem procura</h2>
+    <p>Assista e depois explore a vitrine abaixo.</p>
+    <div class="yt-box" style="--yt-ratio:${esc(ratio)};--yt-max:${vertical ? '340px' : '880px'}"><button type="button" class="yt-facade" data-yt="${esc(id)}" aria-label="Assistir ao vídeo de apresentação"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button></div></section>`;
+}
+
+function faqSection() {
+  const lanc = esc(VITRINE.lancamento || '');
+  const q = [
+    ['É grátis mesmo?', 'Sim. O plano Gratuito não tem custo nem prazo. Os planos pagos são opcionais e nada é cobrado pelo site: a nossa equipe combina tudo com você pelo WhatsApp antes de ativar.'],
+    ['Preciso ter CNPJ?', 'Não. Se você tiver CNPJ ou MEI, pode informar. Autônomos e quem ainda não formalizou o negócio também podem se cadastrar.'],
+    ['Quando a minha empresa aparece?', `Esta é uma vitrine com empresas de exemplo. O guia oficial abre em ${lanc}. Quem se cadastra agora já entra no lançamento, depois que a nossa equipe confirmar o seu WhatsApp.`],
+    ['Posso enviar fotos? Em que ordem aparecem?', 'Pode. No cadastro você envia as fotos do seu plano e escolhe a ordem; a primeira é a capa. Envie só fotos suas ou que você tenha autorização para usar.'],
+    ['O que as pessoas veem da minha empresa?', 'Nome, categoria, descrição, horário, endereço e os contatos que você informar, como WhatsApp e telefone. Você escolhe o que preencher.'],
+    ['Como corrijo ou removo minha empresa?', 'Pelo WhatsApp do guia, a qualquer momento. Toda ficha tem o link para informar erro ou pedir remoção.']
+  ];
+  const wa = guideLink('Olá! Vi a vitrine do Guia Busca e tenho uma dúvida.');
+  return `<section class="demo-faq" id="duvidas"><span class="eyebrow">Dúvidas comuns</span><h2>Antes de <em>se cadastrar</em></h2>
+    ${q.map(([t, r]) => `<details><summary>${esc(t)}</summary><p>${r.startsWith('Esta é') ? r : esc(r)}</p></details>`).join('')}
+    <div class="demo-final"><a class="btn-solid" href="#perfil" data-go="perfil">Cadastrar minha empresa grátis</a>${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>Falar com a equipe</span></a>` : ''}</div></section>`;
+}
+
+function demoVitrine() {
+  if (!MODO_DEMO) return '';
+  const base = demoBase();
+  const tabs = ORDEM.map((id) => `<button type="button" role="tab" class="stage-tab pc-${id}${state.stage === id ? ' on' : ''}" data-stage="${id}" aria-selected="${state.stage === id}">${PLANO_ICO[id]}<span>${esc(PLANOS[id].label)}</span><small>${precoCurto(id)}${PLANOS[id].price ? '/mês' : ''}</small></button>`).join('');
+  return `<section class="demo-hero">
+      <span class="demo-chip">${SVG_STAR} Demonstração interativa</span>
+      <h1>Sua empresa na frente de quem está <em>procurando</em></h1>
+      <p>Este é o ${esc(BRAND.name)} de ${esc(BRAND.city)}. Veja a mesma empresa em cada plano e escolha como você quer aparecer.</p>
+      <div class="demo-cta"><a class="btn-solid" href="#planos" data-go="planos">Ver planos e preços</a><a class="btn-glass" href="#perfil" data-go="perfil">Cadastrar minha empresa</a></div>
+      <ul class="demo-trust"><li>Comece grátis</li><li>Nada é cobrado pelo site</li><li>Confirmação pelo WhatsApp</li></ul>
+    </section>
+    ${videoSection()}
+    ${base ? `<section class="stage" id="demo-stage"><span class="eyebrow">A mesma empresa, quatro planos</span><h2>Veja o que muda para o <em>seu cliente</em></h2>
+      <div class="stage-tabs" role="tablist" aria-label="Planos">${tabs}</div><div class="stage-body swap" id="stage-body">${stageBody(state.stage)}</div></section>` : ''}
+    <section class="demo-plans"><span class="eyebrow">Escolha o seu</span><h2>Planos para cada fase do negócio</h2>${planDeckHTML({ cta: true })}
+      <p class="demo-more"><a href="#planos" data-go="planos">Ver comparação completa →</a></p></section>
+    ${faqSection()}
+    <div class="demo-explore"><span class="eyebrow">Navegue como o cliente</span><h2>Agora explore o guia <em>de verdade</em></h2><p>Toque nas empresas: cada ficha mostra o que o plano dela libera.</p></div>`;
+}
+
+function planCallout(e) {
+  const id = e.plan, p = PLANOS[id]; if (!p) return '';
+  const lista = [['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['site', 'Site'], ['selo', 'Selo'], ['prioridadeListas', 'Prioridade']];
+  return `<div class="plan-callout pc-${id}"><div class="pcl-top"><span class="st-ico">${PLANO_ICO[id]}</span><div><small>Esta ficha é do plano</small><strong>${esc(p.label)}${p.price ? ` · ${precoCurto(id)}/mês` : ' · grátis'}</strong></div><button type="button" class="pc-cta sm" data-pick-plan="${id === 'gratis' ? 'presenca' : id}">Quero uma ficha assim</button></div>
+    <div class="st-chips">${chipsPlano(id, lista)}</div></div>`;
+}
+
+function centerPlanCard() {
+  const track = $('.plan-deck.is-pick'), card = track?.querySelector('.plan-card.on');
+  if (track && card && track.scrollWidth > track.clientWidth) track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.clientWidth) / 2, behavior: 'auto' });
+}
+
+let previaTimer = 0;
+const previaDados = () => {
+  const v = (sel) => ($(sel)?.value || '').trim();
+  return { nome: v('#r-n'), categoria: $('#r-c')?.value || '', bairro: v('#r-bairro'), endereco: v('#r-end'), servicos: v('#r-serv'), descricao: v('#r-desc'), telefone: v('#r-tel'), whatsapp: v('#r-w'), site: v('#r-site'), instagram: v('#r-ig'), plano: state.plano, fotos: regFotos.map((f) => f.url) };
+};
+function sendPrevia() {
+  clearTimeout(previaTimer);
+  previaTimer = setTimeout(() => {
+    const fr = $('#pv-iframe');
+    if (fr && fr.dataset.ready === '1') fr.contentWindow.postMessage({ type: 'previa', dados: previaDados() }, location.origin);
+  }, 150);
+}
+function fitPrevia() {
+  $$('.pv-stage').forEach((st) => {
+    const w0 = Number(st.dataset.w), h0 = Number(st.dataset.h), sc = Math.min(1, (st.clientWidth || w0) / w0), fr = st.firstElementChild;
+    fr.style.width = `${w0}px`; fr.style.height = `${h0}px`; fr.style.transform = `scale(${sc})`;
+    st.style.height = `${Math.round(h0 * sc)}px`;
+  });
+}
+function refreshRow() {
+  const host = $('#pv-row'); if (!host) return;
+  const t = document.createElement('div'); t.innerHTML = planPreviewHTML(state.plano);
+  const novo = t.querySelector('#pv-row'); if (novo) host.innerHTML = novo.innerHTML;
+  sendPrevia();
+}
+function paintPreview() { const w = $('#plan-preview-wrap'); if (w) { w.innerHTML = planPreviewHTML(state.plano); requestAnimationFrame(fitPrevia); } }
+addEventListener('message', (ev) => {
+  if (PREVIA || ev.origin !== location.origin || ev.data?.type !== 'previa-ready') return;
+  const fr = $('#pv-iframe');
+  if (fr && ev.source === fr.contentWindow) { fr.dataset.ready = '1'; sendPrevia(); }
+});
+addEventListener('resize', () => { if (!PREVIA) fitPrevia(); });
+
 function planPreviewHTML(id) {
   const p = PLANOS[id] || PLANOS.gratis, f = p.features || {};
   const nome = ($('#r-n')?.value || '').trim() || 'Sua empresa';
   const cat = $('#r-c')?.value || 'Comércio';
   const e = { id: 'preview', name: nome, cat, bairro: 'Centro', plan: id, verified: !!f.selo, n: [4.8, 32], delivery: !!f.entrega, f: 0, t: '30–40 min' };
-  const row = rowCard(e, { preview: true, wa: !!f.whatsapp, num: '(19) 99999-0000', status: { on: true, text: 'Aberto agora · fecha às 18h' } });
-  const tiles = Math.min(p.photos, 4);
-  const gal = `<div class="mock-gal">${Array.from({ length: tiles }, (_, i) => `<span class="${i === 0 ? 'big' : ''}">${i === 0 ? icon('store') : ''}</span>`).join('')}${p.photos > 4 ? `<em>+${p.photos - 4}</em>` : ''}</div>`;
-  const mock = `<div class="mock">${gal}
-    <div class="mock-name">${esc(nome)}${f.selo ? `<span class="vcheck">${icon('check')}</span>` : ''}</div>
-    <div class="mock-sub">${esc(cat)} · Centro · Aberto agora</div>
-    ${f.descricao ? '<div class="mock-lines"><i></i><i class="s"></i></div><div class="service-list"><span class="service"><span>Serviço 1</span></span><span class="service"><span>Serviço 2</span></span><span class="service"><span>Serviço 3</span></span></div>' : '<div class="mock-lines"><i class="s"></i></div>'}
-    ${f.entrega ? `<div class="mock-pills"><span class="detail-pill pill-moto">${emo('delivery','xs')} Delivery</span><span class="detail-pill pill-free">${emo('entregagratis','xs')} Entrega grátis</span></div>` : ''}
-    ${f.whatsapp ? '' : `<div class="mock-num">${icon('whatsapp')} WhatsApp: <b>(19) 99999-0000</b></div>`}<div class="mock-btns">${f.whatsapp ? `<span class="ra ra-wa">${icon('whatsapp')}WhatsApp</span>` : ''}<span class="ra">${icon('phone')}Ligar</span>${f.site ? `<span class="ra">${icon('globe')}Site</span>` : ''}${(f.instagram || f.facebook) ? `<span class="mock-soc">${f.instagram ? `<b class="ig">${icon('instagram')}</b>` : ''}${f.facebook ? `<b class="fb">${icon('facebook')}</b>` : ''}</span>` : ''}</div>
-  </div>`;
-  return `<div class="plan-preview"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small>${row}</div><div class="pp-col"><small class="pp-label">Assim fica a ficha (${p.photos} ${p.photos === 1 ? 'foto' : 'fotos'})</small>${mock}</div></div>
-  <p class="pp-note">Imagem ilustrativa. As empresas ${id === 'premium' ? 'Premium' : id === 'destaque' ? 'Destaque' : ''}${(id === 'premium' || id === 'destaque') ? ' aparecem primeiro entre as abertas agora.' : 'são listadas por relevância e horário de funcionamento.'}</p>`;
+  const row = rowCard(e, { preview: true, wa: !!f.whatsapp, num: '(19) 99999-0000', foto: regFotos[0]?.url || '', status: { on: true, text: 'Aberto agora · fecha às 18h' } });
+  const first = id === 'premium' || id === 'destaque' ? '<span class="pp-first">Aparece primeiro</span>' : '';
+  const dev = state.pvDevice === 'desktop' ? 'desktop' : 'celular';
+  const toggle = `<div class="pv-toggle" role="group" aria-label="Ver como fica em">${[['celular', 'Celular'], ['desktop', 'Computador']].map(([k, l]) => `<button type="button" data-pv="${k}" aria-pressed="${dev === k}">${l}</button>`).join('')}</div>`;
+  const slug = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sua-empresa';
+  const bar = (u) => `<div class="pb-bar"><i></i><i></i><i></i><span>${esc(u)}</span></div>`;
+  const rowBlock = `<div id="pv-row">${first}${row}</div>`;
+  const stage = (w, h) => `<div class="pv-stage" data-w="${w}" data-h="${h}"><iframe id="pv-iframe" class="pv-iframe" src="${esc(location.pathname)}?previa=1" title="Prévia da ficha da empresa" tabindex="-1"></iframe></div>`;
+  const rotulo = `Assim fica a ficha (${p.photos} ${p.photos === 1 ? 'foto' : 'fotos'})`;
+  const celular = `<div class="plan-preview"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small><div class="pp-device"><i class="pp-notch"></i>${rowBlock}</div></div><div class="pp-col"><small class="pp-label">${rotulo}</small><div class="pp-device"><i class="pp-notch"></i>${stage(390, 720)}</div></div></div>`;
+  const desktop = `<div class="plan-preview pv-desk"><div class="pp-col"><small class="pp-label">Assim aparece na busca</small><div class="pp-browser">${bar('guiabusca.com.br/busca')}<div class="pb-search">${rowBlock}</div></div></div><div class="pp-col"><small class="pp-label">${rotulo}</small><div class="pp-browser">${bar('guiabusca.com.br/empresa/' + slug)}${stage(1000, 700)}</div></div></div>`;
+  return `${toggle}${dev === 'desktop' ? desktop : celular}
+  <p class="pp-note">Prévia com os seus dados e fotos, igual à ficha real. Campos em branco mostram exemplos. As empresas ${id === 'premium' ? 'Premium' : id === 'destaque' ? 'Destaque' : ''}${(id === 'premium' || id === 'destaque') ? ' aparecem primeiro entre as abertas agora.' : 'são listadas por relevância e horário de funcionamento.'}</p>`;
 }
 
 function planBenefitsHTML(id) {
@@ -1411,22 +1977,112 @@ function planBenefitsHTML(id) {
   const periodos = p.price ? `<div class="period-box"><strong>Por quanto tempo?</strong>
       <div class="period-grid" role="radiogroup" aria-label="Período do plano">${PERIODOS.map((o) => { const c = precoPeriodo(id, o.meses); const on = o.meses === state.periodo; return `<label class="period-opt ${on ? 'on' : ''}"><input type="radio" name="r-periodo" value="${o.meses}" ${on ? 'checked' : ''}><span class="po-name">${esc(o.label)}</span><span class="po-day">${brl(c.porDia)}/dia</span>${o.desconto ? `<span class="po-off">${o.desconto}% de desconto</span>` : '<span class="po-off none">sem fidelidade</span>'}</label>`; }).join('')}</div>
       <p class="period-sum">${per.meses === 1 ? `Valor: <b>${brl(per.total)}</b> por mês.` : `Total: <b>${brl(per.total)}</b> por ${esc(per.label.toLowerCase())}${per.economia ? ` (você economiza ${brl(per.economia)})` : ''}.`} Nada é cobrado agora: combinamos o pagamento com você pelo WhatsApp.</p></div>` : '';
-  return `<h4>${esc(p.label)} · ${p.price ? `${brl(p.price)}/mês` : 'sem custo'}</h4>
+  const perfil = ORDEM[0];
+  const cumulativo = FEAT_CURTAS.filter(([f]) => temRec(id, f) && !temRec(perfil, f));
+  const perde = FEAT_CURTAS.filter(([f]) => !temRec(id, f)).slice(0, 4);
+  const painel = id === 'gratis'
+    ? `<div class="pb-loss"><strong>No plano Gratuito, quem busca não vê:</strong><div class="st-chips">${perde.map(([f, l]) => `<span class="st-chip off">${SVG_LOCK}${l}<em>${esc(PLANOS[planoMin(f)].label)}+</em></span>`).join('')}</div>
+        <button type="button" class="pc-cta sm" data-pick-plan="${PLANO_RECOMENDADO}">Ver como fica no ${esc(PLANOS[PLANO_RECOMENDADO].label)}</button></div>`
+    : `<div class="pb-gain"><strong>O que o cliente passa a ver com o ${esc(p.label)}:</strong><div class="st-chips">${cumulativo.map(([, l]) => `<span class="st-chip on">${icon('check')}${l}</span>`).join('')}<span class="st-chip on">${icon('check')}${fotosTxt(id)}</span></div>
+        <p>${id === 'premium' || id === 'destaque' ? 'Empresas Destaque e Premium aparecem primeiro entre as abertas agora.' : 'Quem busca consegue chamar você direto, sem copiar o número.'}</p></div>`;
+  return `<div class="pb-summary pc-${id}"><span class="st-ico">${PLANO_ICO[id]}</span><div><small>Plano escolhido</small><strong>${esc(p.label)}</strong></div><div class="pb-price">${p.price ? `${precoCurto(id)}<small>/mês</small>` : 'Grátis'}</div></div>
     ${p.price ? `<p class="per-day">Apenas <b>${brl(precoPeriodo(id, 1).porDia)} por dia</b>${state.periodo > 1 ? ` · ${brl(per.porDia)} por dia no plano de ${esc(per.label.toLowerCase())}` : ''}</p>` : '<p class="per-day">Grátis, sem prazo e sem cobrança.</p>'}
     ${periodos}
-    ${planPreviewHTML(id)}
-    <ul>${p.benefits.map((b) => `<li>${icon('check')}<span>${esc(b)}</span></li>`).join('')}</ul>
-    ${next ? `<p class="upsell">Quer ir além? No <b>${esc(next.label)}</b> você ganha: ${esc(next.novidades.join(', '))}.</p>` : '<p class="upsell">Este é o plano mais completo do guia.</p>'}
+    <div id="plan-preview-wrap">${planPreviewHTML(id)}</div>
+    ${painel}
+    <details class="plan-compare"><summary>Comparar todos os planos</summary>${planCompareHTML()}</details>
     ${p.price ? '<p class="upsell">Nossa equipe fala com você no WhatsApp para confirmar o plano antes de ativar.</p>' : ''}`;
+}
+
+/* ===== Fotos enviadas pelo próprio dono no cadastro (reduzidas aqui, no navegador) ===== */
+let regFotos = [];                         // [{ dados: base64, tipo, url }]
+let fotoMsg = '';
+const maxFotosPlano = () => Math.max(1, PLANOS[state.plano]?.photos || 1);
+async function comprimirFoto(file) {
+  if (!/^image\//.test(file.type)) throw new Error('Esse arquivo não é uma imagem.');
+  const bmp = await createImageBitmap(file);
+  const lado = 1100, esc2 = Math.min(1, lado / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(bmp.width * esc2)); cv.height = Math.max(1, Math.round(bmp.height * esc2));
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height); bmp.close?.();
+  const blobDe = (tipo, q) => new Promise((ok) => cv.toBlob(ok, tipo, q));
+  let tipo = 'image/webp', blob = await blobDe(tipo, .8);
+  if (!blob || blob.type !== 'image/webp') { tipo = 'image/jpeg'; blob = await blobDe(tipo, .8); }   // Safari antigo não gera WebP
+  for (const q of [.7, .6, .5, .4]) { if (blob && blob.size <= 215000) break; blob = await blobDe(tipo, q); }
+  if (!blob || blob.size > 215000) throw new Error('Essa foto ficou pesada demais. Tente outra.');
+  const bytes = new Uint8Array(await blob.arrayBuffer()); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const dados = btoa(bin);
+  return { dados, tipo, url: `data:${tipo};base64,${dados}` };
+}
+function fotosBoxHTML() {
+  const max = maxFotosPlano(), n = regFotos.length;
+  return `<h4>Fotos da sua empresa <small style="color:var(--muted);font-weight:600">(opcional)</small></h4>
+    <p>Fachada, interior, equipe ou produtos. A primeira foto é a capa; use as setas para mudar a ordem. O plano escolhido mostra até <b>${max}</b> foto${max > 1 ? 's' : ''}. Envie só fotos suas ou que você tenha autorização para usar, de preferência sem pessoas identificáveis.</p>
+    ${n ? `<div class="foto-grid">${regFotos.map((f, i) => `<div class="foto-item"><img src="${f.url}" alt="Foto ${i + 1}">${i === 0 ? '<b>Capa</b>' : ''}${n > 1 ? `<span class="foto-mv"><button type="button" data-foto-mv="-1" data-i="${i}" aria-label="Mover foto ${i + 1} para trás" ${i === 0 ? 'disabled' : ''}>◀</button><button type="button" data-foto-mv="1" data-i="${i}" aria-label="Mover foto ${i + 1} para frente" ${i === n - 1 ? 'disabled' : ''}>▶</button></span>` : ''}<button type="button" data-foto-del="${i}" aria-label="Remover foto ${i + 1}">×</button></div>`).join('')}</div>` : ''}
+    <label class="foto-add" aria-disabled="${n >= max}">${icon('camera')} ${n ? 'Adicionar mais' : 'Escolher fotos'} <small>(${n}/${max})</small><input type="file" id="r-fotos" accept="image/*" multiple ${n >= max ? 'disabled' : ''}></label>
+    <span class="foto-msg ${/não|pesad|erro/i.test(fotoMsg) ? 'err' : ''}" role="status">${esc(fotoMsg)}</span>`;
+}
+const paintFotos = () => { const b = $('#r-foto-box'); if (b) b.innerHTML = fotosBoxHTML(); refreshRow(); };
+async function addFotos(files) {
+  const livres = maxFotosPlano() - regFotos.length; fotoMsg = '';
+  const lista = [...files].slice(0, Math.max(0, livres));
+  if (files.length > lista.length) fotoMsg = `O plano permite ${maxFotosPlano()} foto${maxFotosPlano() > 1 ? 's' : ''}; as demais não foram adicionadas.`;
+  for (const f of lista) {
+    try { regFotos.push(await comprimirFoto(f)); paintFotos(); }
+    catch (e) { fotoMsg = e.message || 'Não foi possível usar essa foto.'; }
+  }
+  paintFotos();
 }
 
 function selectPlan(id) {
   if (!PLANOS[id]) return;
   state.plano = id;
-  $$('input[name="r-plano"]').forEach((input) => { input.checked = input.value === id; input.closest('.plan-opt')?.classList.toggle('on', input.value === id); });
+  $$('.plan-card[data-card]').forEach((c) => { const on = c.dataset.card === id; c.classList.toggle('on', on); const inp = c.querySelector('input'); if (inp) inp.checked = on; });
+  const sb = $('#reg-submit'); if (sb && !sb.disabled) sb.textContent = submitLabel(id);
+  centerPlanCard();
+  if ($('#r-foto-box')) { const m = maxFotosPlano(); if (regFotos.length > m) { regFotos = regFotos.slice(0, m); fotoMsg = `Mantivemos as ${m} primeiras foto${m > 1 ? 's' : ''} deste plano.`; } paintFotos(); }
   $$('.plan-mini').forEach((card) => { const on = card.dataset.plano === id; card.classList.toggle('on', on); card.setAttribute('aria-pressed', on); });
   const box = $('#plan-benefits');
-  if (box) box.innerHTML = planBenefitsHTML(id);
+  if (box) { box.innerHTML = planBenefitsHTML(id); requestAnimationFrame(fitPrevia); }
+}
+
+/* Selos de formalização: informativos, nunca excluem o negócio do guia. */
+const selosTipo = (e, full = false) => {
+  const out = [];
+  if (e.tipo === 'mei') out.push(['MEI', 'Microempreendedor Individual']);
+  else if (e.tipo === 'autonomo') out.push(['Autônomo', 'Profissional autônomo']);
+  if (e.cnpjConferido) out.push(['CNPJ conferido', `CNPJ ${formatarCnpj(e.cnpj)} conferido pelo ${BRAND.name}`]);
+  return out.map(([t, tip]) => `<span class="${full ? 'detail-pill' : 'tipo-tag'} ${t === 'CNPJ conferido' ? 'tipo-cnpj' : 'tipo-' + (e.tipo || 'x')}" title="${esc(tip)}">${full && t === 'CNPJ conferido' ? icon('check') + ' ' : ''}${esc(full && t === 'MEI' ? 'MEI' : t)}</span>`).join('');
+};
+
+function formalizarView() {
+  return `${globalSearch()}
+  <section class="section formal" style="padding-top:26px">
+    <span class="eyebrow">Guia para empreendedores</span>
+    <div class="section-head"><div><h2>Formalize seu <em>negócio</em></h2><p>No ${esc(BRAND.name)} você aparece mesmo sem CNPJ. Mas formalizar abre portas: nota fiscal, crédito, fornecedores e clientes maiores.</p></div></div>
+    <div class="formal-grid">
+      <article class="form-card"><h3>Posso entrar no guia sem CNPJ?</h3>
+        <p>Sim. Autônomos e negócios ainda não formalizados podem se cadastrar. Seu perfil aparece com o selo <span class="tipo-tag tipo-autonomo">Autônomo</span>. Quem é MEI recebe o selo <span class="tipo-tag tipo-mei">MEI</span>. Quando conferimos o CNPJ, aparece <span class="tipo-tag tipo-cnpj">CNPJ conferido</span>.</p></article>
+      <article class="form-card"><h3>O que é o MEI?</h3>
+        <p>O Microempreendedor Individual é a forma mais simples de ter CNPJ. A abertura é gratuita e feita pela internet. Em troca, você paga uma contribuição mensal fixa (DAS) e tem direito a CNPJ, emissão de nota fiscal, INSS e benefícios previdenciários.</p>
+        <ul class="formal-list"><li>Faturamento anual de até <strong>R$ 81 mil</strong>.</li><li>DAS em 2026: <strong>R$ 82,05</strong> (comércio e indústria), <strong>R$ 86,05</strong> (serviços) ou <strong>R$ 87,05</strong> (comércio e serviços).</li><li>No máximo 1 funcionário.</li><li>Nem toda atividade pode ser MEI. A lista oficial está no Portal do Empreendedor.</li></ul></article>
+      <article class="form-card"><h3>Como abrir seu MEI</h3>
+        <ol class="formal-list">
+          <li>Acesse o Portal do Empreendedor (gov.br) e entre com sua conta gov.br.</li>
+          <li>Escolha “Formalize-se” e confira se sua atividade pode ser MEI.</li>
+          <li>Preencha seus dados e o endereço do negócio.</li>
+          <li>Emita o CCMEI (certificado) e guarde o número do CNPJ.</li>
+          <li>Pague o DAS todo mês e faça a declaração anual.</li>
+        </ol>
+        <a class="formal-cta" href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener">Quero virar MEI (site oficial) →</a>
+        <p class="more-hint">O Guia Busca não cobra nada para isso e não é um escritório de contabilidade. Valores e regras podem mudar: confirme no portal oficial.</p></article>
+      <article class="form-card"><h3>Minha profissão tem conselho?</h3>
+        <p>Profissões regulamentadas (saúde, advocacia, engenharia, contabilidade e outras) exigem registro no conselho da categoria. Isso é diferente do CNPJ. Informe o número do seu registro ao nosso time para podermos conferir.</p></article>
+      <article class="form-card"><h3>Dúvidas? Fale com um contador</h3>
+        <p>Para decidir o melhor enquadramento (MEI, Simples Nacional e outros), converse com um contador ou com o Sebrae da sua região. O atendimento do Sebrae para MEI é gratuito em muitos casos.</p></article>
+    </div>
+    <div class="formal-end"><a class="formal-cta" href="#perfil" data-go="perfil">Cadastrar meu negócio agora →</a></div>
+  </section>`;
 }
 
 function profileView() {
@@ -1434,19 +2090,22 @@ function profileView() {
   <section class="section" style="padding-top:26px">
     <span class="eyebrow">Para empresas locais</span>
     <div class="section-head"><div><h2>Faça sua empresa <em>ser encontrada</em></h2><p>Envie seus dados. Nossa equipe confirma o WhatsApp antes de publicar.</p></div></div>
+    <div class="deck-head"><span class="step-n">1</span><div><h3>Escolha como sua empresa vai aparecer</h3><p>Você pode começar pelo plano que fizer sentido e trocar depois. Nada é cobrado pelo site.</p></div></div>
+    ${planDeckHTML({ pick: true })}
+    <div class="deck-head"><span class="step-n">2</span><div><h3>Conte sobre a empresa</h3><p>Leva menos de um minuto. O resto você completa depois.</p></div></div>
     <div class="profile-layout">
       <form class="form-card" id="reg" novalidate>
         <div id="form-msg" role="status">
-          ${state.prefill?.nome ? `<div class="notice prefill">Você está confirmando o perfil de <strong>${esc(state.prefill.nome)}</strong>. Confira o nome e informe o WhatsApp da empresa.</div>` : ''}
+          ${state.prefill?.nome ? `<div class="notice prefill">Você está solicitando a reivindicação do perfil de <strong>${esc(state.prefill.nome)}</strong>. O acesso só será liberado depois da confirmação pela equipe do Guia Busca.</div>` : ''}
           ${state.error ? '<div class="notice err">Não foi possível enviar agora. Tente novamente em instantes.</div>' : ''}
-          ${state.sent ? `<div class="notice ok">Cadastro recebido (plano ${esc(PLANOS[state.planoEnviado]?.label || 'Gratuito')}${state.planoEnviado && state.planoEnviado !== 'gratis' && state.periodoEnviado > 1 ? `, ${esc(PERIODOS.find((o) => o.meses === state.periodoEnviado)?.label.toLowerCase() || '')}` : ''}). Vamos confirmar o WhatsApp e publicar seu perfil em até 1 dia útil.</div>` : ''}
+          ${state.sent ? `<div class="notice ok">${state.prefill?.origem === 'reivindicacao' ? 'Solicitação de reivindicação recebida. Nossa equipe entrará em contato para confirmar sua relação com a empresa antes de liberar qualquer alteração.' : `Cadastro recebido (plano ${esc(PLANOS[state.planoEnviado]?.label || 'Gratuito')}${state.planoEnviado && state.planoEnviado !== 'gratis' && state.periodoEnviado > 1 ? `, ${esc(PERIODOS.find((o) => o.meses === state.periodoEnviado)?.label.toLowerCase() || '')}` : ''}). ${MODO_DEMO ? `Vamos confirmar o WhatsApp e deixar seu perfil pronto para o lançamento do guia oficial em ${esc(VITRINE.lancamento)}.` : 'Vamos confirmar o WhatsApp e publicar seu perfil em até 1 dia útil.'}${state.fotosAviso ? ` ${esc(state.fotosAviso)}` : ''}${avisoCadastroWA()}`}</div>` : ''}
         </div>
         <label>Nome da empresa<input id="r-n" required maxlength="80" autocomplete="organization" value="${esc(state.prefill?.nome || '')}" placeholder="Ex.: Padaria Pão de Praça" aria-describedby="r-n-err"><small class="field-err" id="r-n-err" role="alert" hidden></small></label>
         <label>Categoria<select id="r-c">${CATEGORIAS.map((c) => `<option>${esc(c.nome)}</option>`).join('')}</select></label>
+        <label>Tipo de negócio<select id="r-tipo"><option value="">Selecione (opcional)</option><option value="cnpj">Tenho CNPJ</option><option value="mei">Sou MEI</option><option value="autonomo">Sou autônomo, sem CNPJ</option><option value="naotem">Ainda não tenho CNPJ</option></select></label>
+        <div id="r-cnpj-box" hidden><label>CNPJ <small>(opcional)</small><input id="r-cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" aria-describedby="r-cnpj-err"><small class="field-err" id="r-cnpj-err" role="alert" hidden></small></label></div>
+        <p class="more-hint formal-hint" id="r-formal-hint" hidden>Sem problema! Você pode aparecer no guia mesmo sem CNPJ. <a href="#formalizar">Veja como virar MEI de graça →</a></p>
         <label>WhatsApp da empresa<input id="r-w" type="tel" required inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(19) 99999-0000" aria-describedby="r-w-err"><small class="field-err" id="r-w-err" role="alert" hidden></small></label>
-        <fieldset class="plan-picker"><legend>Escolha seu plano</legend>
-          ${Object.entries(PLANOS).map(([id, p]) => `<label class="plan-opt ${state.plano === id ? 'on' : ''}"><input type="radio" name="r-plano" value="${id}" ${state.plano === id ? 'checked' : ''}><span>${esc(p.label)}<small>${p.price ? `${brl(p.price)}/mês · ${brl(precoPeriodo(id, 1).porDia)}/dia` : 'sem custo'}</small></span></label>`).join('')}
-        </fieldset>
         <div id="plan-benefits" class="plan-benefits" aria-live="polite">${planBenefitsHTML(state.plano)}</div>
         <details class="more-info"><summary>Quer adiantar o seu cadastro? <small>(opcional)</small></summary>
           <p class="more-hint">Quanto mais você informar, mais rápido seu perfil fica pronto. Pode pular e completar depois.</p>
@@ -1459,14 +2118,17 @@ function profileView() {
           <label>Site (se tiver)<input id="r-site" inputmode="url" maxlength="120" placeholder="www.suaempresa.com.br"></label>
           <label>Instagram (se tiver)<input id="r-ig" maxlength="80" placeholder="@suaempresa"></label>
         </details>
+        <div class="foto-up" id="r-foto-box">${fotosBoxHTML()}</div>
+        <div class="hp-field" aria-hidden="true"><label>Não preencha este campo<input id="r-hp" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent"><input type="checkbox" id="r-ok"><span>Concordo em ser contatado por WhatsApp pelo ${esc(BRAND.name)} e com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
         <small class="field-err" id="r-ok-err" role="alert" hidden></small>
-        <button type="submit">Enviar cadastro →</button>
+        <button type="submit" id="reg-submit">${submitLabel(state.plano)}</button>
+        <p class="submit-note">Sem cobrança agora. Nossa equipe confirma o WhatsApp e combina o plano com você.</p>
       </form>
       <aside class="how" aria-label="Como funciona"><h3>Como funciona</h3>
-        <div class="how-step"><b>1</b><div><strong>Você envia os dados</strong><span>Leva menos de um minuto.</span></div></div>
+        <div class="how-step"><b>1</b><div><strong>Você envia os dados e as fotos</strong><span>Você mesmo preenche, em poucos minutos.</span></div></div>
         <div class="how-step"><b>2</b><div><strong>Confirmamos pelo WhatsApp</strong><span>Conferimos o número e combinamos o plano.</span></div></div>
-        <div class="how-step"><b>3</b><div><strong>Seu perfil entra no ar</strong><span>Em até 1 dia útil, com fotos e horários.</span></div></div>
+        <div class="how-step"><b>3</b><div><strong>Seu perfil entra no ar</strong><span>Em até 1 dia útil, com as suas fotos e horários.</span></div></div>
       </aside>
     </div>
   </section>`;
@@ -1485,27 +2147,29 @@ function hoursRows(e) {
 function claimBlock(e) {
   const base = (BRAND.siteUrl || location.origin).replace(/\/$/, '');
   const ficha = `${base}/#empresa/${e.id}`;
-  const claim = guideLink(`Olá! Sou o responsável por "${e.name}" e quero confirmar e completar meu perfil no ${BRAND.name} ${BRAND.city}. ${ficha}`);
+  const claim = guideLink(`Olá! Quero reivindicar o perfil de "${e.name}" no ${BRAND.name} ${BRAND.city}. Entendo que a solicitação será analisada e que nenhuma alteração será liberada antes da confirmação. ${ficha}`);
   const error = guideLink(`Olá! Quero corrigir ou remover as informações de "${e.name}" no ${BRAND.name} ${BRAND.city}. ${ficha}`);
   const errorLink = `<a class="link-quiet" href="${esc(error || 'privacidade.html')}" target="_blank" rel="noopener">Informar erro ou pedir remoção</a>`;
   if (e.verified) return `<div class="claim small"><span>Perfil confirmado pela empresa.</span>${errorLink}</div>`;
   return `<div class="claim"><strong>Você é o responsável por esta empresa?</strong>
-    <p>Confirme os dados com o ${esc(BRAND.name)}, adicione fotos e conte o que você oferece. É grátis.</p>
+    <p>Solicite a reivindicação deste perfil. A equipe do ${esc(BRAND.name)} confirmará sua relação com a empresa antes de liberar qualquer alteração.</p>
+    ${MODO_DEMO ? '<p class="muted"><strong>Modo demonstração:</strong> esta solicitação é apenas ilustrativa e não altera os dados fictícios.</p>' : ''}
     <div class="claim-actions">
-      ${claim ? `<a class="btn btn-claim" data-track-claim="${esc(e.id)}" href="${esc(claim)}" target="_blank" rel="noopener">${icon('store')}<span>Sou o dono · atualizar perfil</span></a>` : `<button class="btn btn-claim" type="button" data-claim="${esc(e.id)}">${icon('store')}<span>Sou o dono · atualizar perfil</span></button>`}
+      ${claim ? `<a class="btn btn-claim" data-track-claim="${esc(e.id)}" href="${esc(claim)}" target="_blank" rel="noopener">${icon('store')}<span>Reivindicar este perfil</span></a>` : `<button class="btn btn-claim" type="button" data-claim="${esc(e.id)}">${icon('store')}<span>Reivindicar este perfil</span></button>`}
       ${errorLink}
     </div></div>`;
 }
 
 function sheetHTML(e) {
   const s = status(e);
+  const pv = e.id === PREVIA_ID;
   const services = e.services?.length ? `<div class="detail-block"><h3>Serviços e produtos</h3><div class="service-list">${e.services.map((x) => `<span class="service"><span>${esc(x.nome || x)}</span>${x.preco ? `<small>${esc(x.preco)}</small>` : ''}</span>`).join('')}</div></div>` : '';
   const nav = e.photos > 1 ? `<div class="gallery-nav"><button id="gallery-prev" aria-label="Foto anterior">${icon('chev-l')}</button><button id="gallery-next" aria-label="Próxima foto">${icon('chev-r')}</button></div>` : '';
 
   /* Miniaturas exclusivas no Modal de Detalhes */
   const thumbs = e.photos > 1 ? `<div class="sheet-thumbs">${Array.from({length: e.photos}, (_, i) => `
     <button type="button" class="thumb-btn ${i === galleryIndex ? 'active' : ''}" data-sheet-photo="${i}" aria-label="Foto ${i + 1}">
-      <img src="${urlFoto(e.id, i, e.ver)}" alt="">
+      <img src="${fotoSrc(e, i)}" alt="">
     </button>`).join('')}</div>` : '';
 
   return `
@@ -1514,7 +2178,7 @@ function sheetHTML(e) {
       <div class="sheet-media">
         <div class="sheet-media-inner">
           <div class="sheet-gallery">
-            <img id="gallery-image" src="${urlFoto(e.id, galleryIndex, e.ver)}" alt="${esc(e.name)}, foto ${galleryIndex + 1}">
+            <img id="gallery-image" src="${fotoSrc(e, galleryIndex)}" alt="${esc(e.name)}, foto ${galleryIndex + 1}">
             ${nav}
             <span class="gallery-count" id="gallery-count">${galleryIndex + 1} / ${e.photos}</span>
           </div>
@@ -1522,11 +2186,14 @@ function sheetHTML(e) {
         </div>
       </div>
       <div class="sheet-info">
+        ${MODO_DEMO && !pv ? planCallout(e) : ''}
+        ${ilusNote(e)}
         <div class="eyebrow">${esc(e.cat)}${e.sub ? ` · ${esc(e.sub)}` : ''}</div>
         <h2 id="sheet-title">${esc(e.name)}</h2>
         <div class="category-line">${ratingLabel(e)} · ${esc(e.bairro)}</div>
         <div class="detail-status">
           <span class="detail-pill ${s.on ? 'live' : ''}"><span class="dot"></span>${esc(s.text)}</span>
+          ${selosTipo(e, true)}
           ${e.verified ? `<span class="detail-pill verify">${icon('check')} Verificado</span>` : `<span class="detail-pill info" title="O guia ainda não confirmou o contato com a empresa">Perfil em confirmação</span>`}
           ${e.delivery ? `<span class="detail-pill pill-moto">${emo('delivery','xs')} Delivery${e.t ? ` · ${esc(e.t)}` : ''}${e.f > 0 ? ` · frete ${esc(brl(e.f))}` : ''}</span>` : ''}
           ${e.delivery && e.f === 0 ? `<span class="detail-pill pill-free">${emo('entregagratis','xs')} Entrega grátis</span>` : ''}
@@ -1550,7 +2217,7 @@ function sheetHTML(e) {
           ${e.social.facebook ? `<a class="social-btn fb" data-track="facebook" data-id="${esc(e.id)}" data-origin="public-modal" target="_blank" rel="noopener noreferrer" href="${esc(e.social.facebook)}">${icon('facebook')}<span>Facebook</span></a>` : ''}
         </div></div>` : ''}
         <div class="detail-block"><h3>Horários</h3><div class="hours">${hoursRows(e)}</div></div>
-        ${claimBlock(e)}
+        ${pv ? '' : claimBlock(e)}
       </div>
     </div>
     <div class="sheet-actions ${hasWa(e) ? '' : 'two'}">
@@ -1583,7 +2250,7 @@ function pushRoute(mode = 'push') {
   try { history[mode === 'push' ? 'pushState' : 'replaceState']({ guia: 1 }, '', h); } catch {}
 }
 
-const BASE_TITLE = document.title;
+let BASE_TITLE = document.title;
 const setTitle = (txt) => { document.title = txt || BASE_TITLE; };
 
 /* De onde veio o visitante: link com ?origem=instagram (ou utm_source). Ajuda a saber qual divulgação funciona. */
@@ -1604,6 +2271,8 @@ function applyRoute(initial = false) {
   captureOrigin(params);
   if (path.startsWith('empresa/')) {
     const id = path.slice(8);
+    const outra = ALL_COMPANIES.find((x) => x.id === id);
+    if (outra && CIDADES.some((c) => c.id === cidadeDe(outra)) && cidadeDe(outra) !== state.cidade) { setCidade(cidadeDe(outra)); render(); }
     if (COMPANIES.some((x) => x.id === id)) { if (!current || current.id !== id) openCompany(id, 0, { fromRoute: true }); return; }
   }
   const next = {
@@ -1634,7 +2303,7 @@ function openCompany(id, photoIndex = 0, opts = {}) {
 }
 
 function closeCompany(opts = {}) {
-  if ($('#veil').hidden) return;
+  if (PREVIA || $('#veil').hidden) return;
   $('#veil').hidden = true;
   document.body.style.overflow = '';
   current = null;
@@ -1650,7 +2319,7 @@ function moveGallery(delta) {
   galleryIndex = (galleryIndex + delta + current.photos) % current.photos;
   const img = $('#gallery-image');
   img.classList.remove('broken');
-  img.src = urlFoto(current.id, galleryIndex, current.ver);
+  img.src = fotoSrc(current, galleryIndex);
   img.alt = `${current.name}, foto ${galleryIndex + 1}`;
   $('#gallery-count').textContent = `${galleryIndex + 1} / ${current.photos}`;
   $$('.sheet-thumbs .thumb-btn').forEach((b, i) => b.classList.toggle('active', i === galleryIndex));
@@ -1678,12 +2347,21 @@ function trapFocus(event) {
    RENDER, NAVEGAÇÃO E TEMA
    ========================================================================== */
 const TABS = [['inicio', 'Início', 'house'], ['buscar', 'Buscar', 'search'], ['favoritos', 'Favoritos', 'heart'], ['perfil', 'Para empresas', 'store']];
-const VIEWS = { inicio: homeView, buscar: searchView, favoritos: favoritesView, perfil: profileView };
+const VIEWS = { inicio: homeView, buscar: searchView, favoritos: favoritesView, perfil: profileView, formalizar: formalizarView, planos: planosView };
+
+function applyModo() { document.documentElement.dataset.modo = modoAtual(); }
+mqMobile.addEventListener?.('change', () => { applyModo(); render(); });
 
 function render() {
+  applyModo();
+  clearInterval(stageTimer);
+  document.body.classList.toggle('is-demo', !!MODO_DEMO);
+  document.body.dataset.view = state.view;
   $('#view').innerHTML = (VIEWS[state.view] || homeView)();
   $('#nav').innerHTML = TABS.map(([id, label, ico]) => `<button data-go="${id}" aria-current="${state.view === id ? 'page' : 'false'}">${icon(ico)}${label}</button>`).join('');
   $('#demo-note').hidden = !MODO_DEMO;
+  if (state.view === 'perfil') { centerPlanCard(); requestAnimationFrame(fitPrevia); }
+  if (state.view === 'inicio') stageAuto();
   if (new URLSearchParams(location.search).has('debug')) { const n = $('#source-note'); n.hidden = false; n.textContent = `Fonte: ${window.__source || 'dados locais'} · ${COMPANIES.length} empresas`; }
 }
 
@@ -1698,10 +2376,11 @@ function navigate(view) {
 function applyIntent(id) {
   const on = state.intent !== id;
   state.intent = on ? id : '';
-  state.view = 'buscar';
+  const stay = state.view === 'inicio' && isQuick();
+  if (!stay) state.view = 'buscar';
   if (id === 'perto' && on && !state.geo) askLocation();
   render();
-  pushRoute('replace');
+  if (!stay) pushRoute('replace');
   if (state.view === 'buscar') scrollTo({ top: 0 });
 }
 
@@ -1762,7 +2441,12 @@ document.addEventListener('click', (event) => {
   if (fav) return toggleFavorite(fav.dataset.fav);
 
   const cat = t.closest('[data-cat]');
-  if (cat) { state.cat = state.cat === cat.dataset.cat ? '' : cat.dataset.cat; const wasHome = state.view !== 'buscar'; state.view = 'buscar'; render(); pushRoute(wasHome ? 'push' : 'replace'); return wasHome && scrollTo({ top: 0 }); }
+  if (cat) { state.cat = state.cat === cat.dataset.cat ? '' : cat.dataset.cat; const stayHome = state.view === 'inicio' && isQuick(); const wasHome = !stayHome && state.view !== 'buscar'; if (!stayHome) state.view = 'buscar'; render(); pushRoute(wasHome ? 'push' : 'replace'); return wasHome && scrollTo({ top: 0 }); }
+
+  if (t.closest('[data-clear-cat]')) { state.cat = ''; return render(); }
+  if (t.closest('[data-clear-quick]')) { Object.assign(state, { q: '', cat: '', intent: '', bairro: '' }); return render(); }
+  const modoBtn = t.closest("[data-setmodo]");
+  if (modoBtn) { state.modo = modoBtn.dataset.setmodo; store.set('modo', state.modo); applyModo(); render(); return; }
 
   const intent = t.closest('[data-intent]');
   if (intent) return applyIntent(intent.dataset.intent);
@@ -1783,10 +2467,11 @@ document.addEventListener('input', (event) => {
   const id = event.target.id;
   if (id === 'r-w') { event.target.value = maskPhone(event.target.value); clearFieldError('r-w'); return; }
   if (id === 'r-n' || id === 'r-ok') clearFieldError(id);
-  if (id === 'r-n') { const box = $('#plan-benefits'); if (box) box.innerHTML = planBenefitsHTML(state.plano); }
+  if (id === 'r-n') refreshRow();
+  if (event.target.closest?.('#reg') && id !== 'r-n') sendPrevia();
   if (id !== 'q' && id !== 'global-q') return;
   state.q = event.target.value;
-  if (state.view === 'buscar') { paintResults(); pushRoute('replace'); }
+  if (state.view === 'buscar' || (state.view === 'inicio' && $('#results-area'))) { paintResults(); if (state.view === 'buscar') pushRoute('replace'); }
   else if (id === 'q') $('#suggestions-slot').innerHTML = suggestions();
 });
 
@@ -1796,6 +2481,7 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     state.q = event.target.value;
     if (state.view === 'buscar') { paintResults(); return pushRoute('replace'); }
+    if (state.view === 'inicio' && $('#results-area')) { paintResults(); return event.target.blur(); }
     return navigate('buscar');
   }
   if ($('#veil').hidden) return;
@@ -1806,12 +2492,21 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('change', (event) => {
-  if (event.target.id === 'f-bairro') { state.bairro = event.target.value; paintResults(); pushRoute('replace'); return; }
+  if (event.target.id === 'f-bairro') { state.bairro = event.target.value; paintResults(); if (state.view === 'buscar') pushRoute('replace'); return; }
   if (event.target.name === 'r-plano') selectPlan(event.target.value);
-  if (event.target.name === 'r-periodo') { state.periodo = Number(event.target.value) || 1; const box = $('#plan-benefits'); if (box) box.innerHTML = planBenefitsHTML(state.plano); }
-  if (event.target.id === 'r-c') { const box = $('#plan-benefits'); if (box) box.innerHTML = planBenefitsHTML(state.plano); }
+  if (event.target.name === 'r-periodo') { state.periodo = Number(event.target.value) || 1; const box = $('#plan-benefits'); if (box) { box.innerHTML = planBenefitsHTML(state.plano); requestAnimationFrame(fitPrevia); } }
+  if (event.target.id === 'r-c') { const box = $('#plan-benefits'); if (box) { box.innerHTML = planBenefitsHTML(state.plano); requestAnimationFrame(fitPrevia); } }
 });
 document.addEventListener('click', (event) => {
+  const stg = event.target.closest('[data-stage]');
+  if (stg) { setStage(stg.dataset.stage, false); return; }
+  const pick = event.target.closest('[data-pick-plan]');
+  if (pick && PLANOS[pick.dataset.pickPlan]) {
+    if (!$('#veil').hidden) closeCompany();
+    state.plano = pick.dataset.pickPlan; state.prefill = null; state.sent = false;
+    navigate('perfil');
+    return;
+  }
   const card = event.target.closest('[data-plano]');
   if (card) selectPlan(card.dataset.plano);
 });
@@ -1826,25 +2521,74 @@ function clearFieldError(id) {
   const err = $(`#${id}-err`); if (err) err.hidden = true;
 }
 
+document.addEventListener('change', (event) => {
+  if (event.target.id === 'city-select') {
+    const v = event.target.value;
+    if (v === '__outra') {
+      event.target.value = state.cidade;
+      const msg = `Olá! Quero o ${BRAND.name} na minha cidade. Minha cidade é: `;
+      window.open(`https://wa.me/${digits(BRAND.whatsapp)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      return;
+    }
+    if (!$('#veil').hidden) closeCompany();
+    Object.assign(state, { q: '', cat: '', intent: '', bairro: '', view: state.view === 'perfil' || state.view === 'formalizar' ? state.view : 'inicio' });
+    setCidade(v); render(); pushRoute('replace'); scrollTo({ top: 0 });
+    return;
+  }
+  if (event.target.id !== 'r-tipo') return;
+  const t = event.target.value;
+  const box = $('#r-cnpj-box'), hint = $('#r-formal-hint');
+  if (box) box.hidden = !(t === 'cnpj' || t === 'mei');
+  if (hint) hint.hidden = !(t === 'autonomo' || t === 'naotem');
+});
+
+document.addEventListener('change', (event) => {
+  if (event.target.id === 'r-fotos') { const fs = [...(event.target.files || [])]; event.target.value = ''; if (fs.length) addFotos(fs); }
+});
+document.addEventListener('click', (event) => {
+  const del = event.target.closest('[data-foto-del]');
+  if (del) { regFotos.splice(Number(del.dataset.fotoDel), 1); fotoMsg = ''; paintFotos(); }
+  const mv = event.target.closest('[data-foto-mv]');
+  if (mv) {
+    const i = Number(mv.dataset.i), j = i + Number(mv.dataset.fotoMv);
+    if (j >= 0 && j < regFotos.length) { [regFotos[i], regFotos[j]] = [regFotos[j], regFotos[i]]; fotoMsg = ''; paintFotos(); }
+  }
+});
+
+document.addEventListener('click', (event) => {
+  const pv = event.target.closest('[data-pv]');
+  if (pv) { state.pvDevice = pv.dataset.pv; paintPreview(); return; }
+});
+document.addEventListener('click', (event) => {
+  const y = event.target.closest('[data-yt]'); if (!y) return;
+  const box = y.closest('.yt-box'); if (!box) return;
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.dataset.yt)}?autoplay=1&rel=0&modestbranding=1" title="Vídeo de apresentação do ${esc(BRAND.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+});
+
 document.addEventListener('submit', async (event) => {
   if (event.target.id !== 'reg') return;
   event.preventDefault();
   const nome = $('#r-n').value.trim(), whatsapp = $('#r-w').value.trim(), categoria = $('#r-c').value;
   const plano = $('input[name="r-plano"]:checked')?.value || state.plano || 'gratis';
-  ['r-n', 'r-w', 'r-ok'].forEach(clearFieldError);
+  ['r-n', 'r-w', 'r-ok', 'r-cnpj'].forEach(clearFieldError);
+  const tipoNegocio = $('#r-tipo')?.value || '', cnpjDig = soDigitos($('#r-cnpj')?.value);
   let first = '';
   const bad = (id, msg) => { fieldError(id, msg); first = first || id; };
   if (nome.length < 2) bad('r-n', 'Escreva o nome da sua empresa.');
   let d = digits(whatsapp); if (d.startsWith('55') && d.length > 11) d = d.slice(2);
   if (d.length < 10 || d.length > 11) bad('r-w', 'Confira o WhatsApp: DDD + número. Ex.: (19) 99999-0000.');
   else if (d.length === 11 && d[2] !== '9') bad('r-w', 'Celular com 11 números começa com 9 depois do DDD.');
+  if ((tipoNegocio === 'cnpj' || tipoNegocio === 'mei') && cnpjDig && !cnpjValido(cnpjDig)) bad('r-cnpj', 'CNPJ inválido. Confira os 14 números ou deixe em branco.');
   if (!$('#r-ok').checked) bad('r-ok', 'Marque a caixa para podermos entrar em contato.');
   if (first) { $(`#${first}`).focus(); return; }
+  if (($('#r-hp')?.value || '').trim()) { state.sent = true; state.nomeEnviado = nome; state.planoEnviado = plano; state.fotosAviso = ''; render(); return; }   // robô: finge sucesso e não grava
   const button = event.target.querySelector('button[type=submit]');
-  button.disabled = true; button.textContent = 'Enviando…';
+  button.disabled = true; button.textContent = regFotos.length ? 'Enviando fotos…' : 'Enviando…';
   try { const v = (id) => ($(id)?.value || '').trim();
-    await enviarCadastro({ nome, categoria, whatsapp, plano, periodo: plano === 'gratis' ? 1 : state.periodo, aceite: true, origem: state.prefill?.origem || state.origem,
-      bairro: v('#r-bairro'), endereco: v('#r-end'), horario: v('#r-hor'), servicos: v('#r-serv'), descricao: v('#r-desc'), telefone: v('#r-tel'), site: v('#r-site'), instagram: v('#r-ig') }); state.sent = true; state.error = false; state.planoEnviado = plano; state.periodoEnviado = state.periodo; state.prefill = null; }
+    const resp = await enviarCadastro({ nome, categoria, whatsapp, plano, periodo: plano === 'gratis' ? 1 : state.periodo, aceite: true, origem: origemEnvio(), fotos: regFotos.slice(0, maxFotosPlano()).map(({ dados, tipo }) => ({ dados, tipo })),
+      bairro: v('#r-bairro'), endereco: v('#r-end'), horario: v('#r-hor'), servicos: v('#r-serv'), descricao: v('#r-desc'), telefone: v('#r-tel'), site: v('#r-site'), instagram: v('#r-ig'), cidade: state.cidade, tipoNegocio, cnpj: (tipoNegocio === 'cnpj' || tipoNegocio === 'mei') ? cnpjDig : '' }); state.sent = true; state.nomeEnviado = nome; state.error = false; state.planoEnviado = plano; state.periodoEnviado = state.periodo; state.prefill = null;
+    state.fotosAviso = resp?.fotosFalharam ? `${resp.fotosFalharam} foto${resp.fotosFalharam > 1 ? 's não subiram' : ' não subiu'}. Sem problema: mande por WhatsApp quando falarmos com você.` : (resp?.fotosEnviadas ? `${resp.fotosEnviadas} foto${resp.fotosEnviadas > 1 ? 's recebidas' : ' recebida'}.` : '');
+    regFotos = []; fotoMsg = ''; }
   catch { state.sent = false; state.error = true; }
   render();
   $('#form-msg')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1871,12 +2615,41 @@ $('#view').innerHTML = '<div class="loading">Carregando empresas...</div>';
 (() => {
   const parts = BRAND.name.trim().split(/\s+/), last = parts.pop();
   $('#brand-name').innerHTML = `${esc(parts.join(' '))} <em>${esc(last)}</em>`;
-  $('#brand-sub').textContent = `${BRAND.segmento && BRAND.segmento !== 'Cidade' ? `${BRAND.segmento} · ` : ''}${BRAND.city}`;
-  $('#city-chip').textContent = `${BRAND.city}, ${BRAND.uf}`;
   $('#footer-brand').textContent = BRAND.name;
-  $('#footer-sub').textContent = `Guia de empresas e serviços de ${BRAND.city}`;
   $('.brand')?.setAttribute('aria-label', `${BRAND.name}, início`);
+  paintCidade();
+  if (MODO_DEMO) {
+    document.body.classList.add('is-demo');
+    const rb = document.createElement('meta'); rb.name = 'robots'; rb.content = 'noindex,nofollow'; document.head.appendChild(rb);   // vitrine não deve aparecer no Google
+    const bar = document.createElement('div'); bar.className = 'demo-bar';
+    bar.innerHTML = `<span>${SVG_STAR} Demonstração interativa do ${esc(BRAND.name)}</span><a href="#planos" data-go="planos">Ver planos</a>`;
+    document.body.prepend(bar);
+    const fab = document.createElement('a'); fab.className = 'demo-fab'; fab.href = '#perfil'; fab.dataset.go = 'perfil';
+    fab.innerHTML = `${icon('store')}<span>Quero minha empresa aqui</span>`;
+    document.body.appendChild(fab);
+  }
 })();
+
+/* Cabeçalho, rodapé e título refletem a cidade escolhida. */
+function paintCidade() {
+  const multi = CIDADES.length > 1;
+  $('#brand-sub').textContent = `${BRAND.segmento && BRAND.segmento !== 'Cidade' ? `${BRAND.segmento} · ` : ''}${BRAND.city}`;
+  $('#footer-sub').textContent = `Guia de empresas e serviços de ${BRAND.city}`;
+  const wrap = $('#city-wrap');
+  wrap.classList.toggle('is-multi', multi);
+  wrap.innerHTML = `${icon('pin')}<span class="city-label"><small>Você está em</small><strong id="city-chip">${esc(BRAND.city)}<i>, ${esc(BRAND.uf)}</i></strong></span>${multi ? `<svg class="city-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="city-select" aria-label="Escolher cidade">${CIDADES.map((c) => `<option value="${c.id}" ${c.id === state.cidade ? 'selected' : ''}>${esc(c.nome)} · ${esc(c.uf)}${c.ativa === false ? ' (em breve)' : ''}</option>`).join('')}${BRAND.whatsapp ? '<option value="__outra">Minha cidade não está na lista…</option>' : ''}</select>` : ''}`;
+  BASE_TITLE = `${BRAND.name} ${BRAND.city} · Empresas, serviços e telefones da cidade`;
+  if ($('#veil').hidden) setTitle();
+  document.querySelector('meta[name="description"]')?.setAttribute('content', `Encontre empresas, serviços e soluções de ${BRAND.city} com contato direto, horários e WhatsApp.`);
+}
+
+function setCidade(id, { persist = true } = {}) {
+  const c = cidadeById(id);
+  state.cidade = c.id; BRAND.city = c.nome; BRAND.uf = c.uf;
+  COMPANIES = ALL_COMPANIES.filter((e) => cidadeDe(e) === c.id);
+  if (persist) store.set('cidade', c.id);
+  paintCidade();
+}
 
 /* Dados estruturados para o Google (só com dados reais; no modo demonstração não publica telefones fictícios). */
 function injectSchema() {
@@ -1894,10 +2667,48 @@ function injectSchema() {
 
 window.addEventListener('popstate', () => applyRoute());
 
+function previaRaw(d) {
+  const plano = PLANOS[d.plano] ? d.plano : 'gratis', f = PLANOS[plano].features || {};
+  const lista = (v) => String(v || '').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  const ig = String(d.instagram || '').trim();
+  const servicos = lista(d.servicos);
+  return {
+    id: PREVIA_ID, nome: d.nome || 'Sua empresa', categoria: d.categoria || 'Comércio',
+    descricao: d.descricao || 'Aqui entra a descrição da sua empresa: o que vocês fazem, os diferenciais e como atender melhor quem procura.',
+    servicos: servicos.length ? servicos : ['Serviço 1', 'Serviço 2', 'Serviço 3'],
+    bairro: d.bairro || 'Centro', endereco: d.endereco || 'Rua Exemplo, 123',
+    horarios: { seg_sex: [7, 22], sab: [7, 22], dom: [7, 22] },
+    telefone: d.telefone || '(19) 3456-0000', whatsapp: digits(d.whatsapp) || '5519999999999',
+    plano, fotos: (d.fotos || []).length || PLANOS[plano].photos, ativo: true, verificado: !!f.selo,
+    entrega: f.entrega ? { tempo: '30–40 min', frete: 0 } : undefined,
+    redes: { instagram: ig ? (/^https?:/i.test(ig) ? ig : `https://instagram.com/${ig.replace(/^@/, '')}`) : 'https://instagram.com/suaempresa', facebook: 'https://facebook.com/suaempresa' },
+    site: d.site || 'www.suaempresa.com.br'
+  };
+}
+
+function bootPrevia() {
+  document.body.classList.remove('is-demo');
+  document.body.classList.add('previa');
+  addEventListener('message', (ev) => {
+    if (ev.origin !== location.origin || ev.data?.type !== 'previa') return;
+    const d = ev.data.dados || {};
+    PREVIA_FOTOS = (d.fotos || []).slice();
+    const e = normalizar(previaRaw(d));
+    const antes = $('.sheet-info')?.scrollTop || 0;
+    COMPANIES = [e]; current = e; galleryIndex = Math.min(galleryIndex, Math.max(0, e.photos - 1));
+    $('#sheet').innerHTML = sheetHTML(e);
+    $('#veil').hidden = false;
+    const info = $('.sheet-info'); if (info) info.scrollTop = antes;
+  });
+  parent.postMessage({ type: 'previa-ready' }, location.origin);
+}
+
 (async () => {
+  if (PREVIA) { bootPrevia(); return; }
   try {
     const [negocios, conteudo] = await Promise.all([carregarNegocios(), carregarConteudo()]);
-    COMPANIES = negocios.lista;
+    ALL_COMPANIES = negocios.lista;
+    setCidade(state.cidade, { persist: false });
     window.__source = negocios.fonte;
     CONTENT = conteudo;
   } catch (error) {
@@ -1908,6 +2719,7 @@ window.addEventListener('popstate', () => applyRoute());
   injectSchema();
   render();
   applyRoute(true);
+  registrarVisita(state.origem);
 })();
 </script>
 </body>

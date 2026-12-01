@@ -1,6 +1,8 @@
-# Viva Ira — guia local de Iracemápolis
+# Guia Busca — guia local de negócios
 
-Este pacote é um protótipo funcional de um guia de comércios e serviços de Iracemápolis-SP. A marca usada nesta versão é provisória: **Viva Ira**. O nome pode ser trocado em `config.js` sem alterar a lógica do app.
+> **Piloto em Iracemápolis?** Comece por [`PILOTO-IRACEMAPOLIS.md`](PILOTO-IRACEMAPOLIS.md): passo a passo para publicar, divulgar e medir.
+
+Este pacote é um protótipo funcional de um guia de comércios e serviços de Iracemápolis-SP. A marca usada nesta versão é **Guia Busca**; confirme o registro no INPI antes de franquear. O nome pode ser trocado em `config.js` sem alterar a lógica do app.
 
 ## O que foi reformulado
 
@@ -41,7 +43,7 @@ O painel `admin.html` foi redesenhado como uma central SaaS responsiva. Ele reú
 
 1. Em `config.js`: `BRAND.siteUrl`, `BRAND.whatsapp` (WhatsApp do guia) e `MODO_DEMO = false` (esconde o aviso de demonstração e liga os dados estruturados do Google).
 2. Troque `https://guiabusca.com.br` pelo seu endereço real em `index.html` (tags `og:` e canonical), `robots.txt` e `sitemap.xml`.
-3. Cole de novo `firestore.rules.ira-ADICIONAR.txt` nas regras do Firebase (aceita os campos `aceite` e `origem` no cadastro).
+3. Cole de novo `firestore.rules` nas regras do Firebase (aceita os campos `aceite` e `origem` no cadastro).
 4. Troque empresas, telefones e fotos fictícios; preencha palavras de busca e latitude/longitude.
 5. Complete `privacidade.html` (nome, CNPJ, e-mail) e peça revisão jurídica.
 6. Crie Firebase e GitHub próprios; `ADMIN_AUTH_REQUIRED = true` para o painel.
@@ -70,7 +72,7 @@ Tudo é definido em `config.js` (`PLANOS` + `FEATURES`). O app aplica sozinho: o
 
 ## Regras do Firestore
 
-Atualize as regras com o arquivo `firestore.rules.ira-ADICIONAR.txt`: ele passou a aceitar o campo `plano` nos cadastros, os tipos de clique `instagram` e `facebook`, e criou a coleção `ira_mensagens` (somente administrador).
+Atualize as regras com o arquivo `firestore.rules`: ele passou a aceitar o campo `plano` nos cadastros, os tipos de clique `instagram` e `facebook`, e criou a coleção `ira_mensagens` (somente administrador).
 
 ## Acesso ao painel administrativo
 
@@ -90,7 +92,7 @@ python3 -m http.server 8080
 
 Abra `http://localhost:8080`. O app tenta ler Firestore; se não conseguir, usa `data/negocios.json` e `data/conteudo.json`.
 
-O painel depende do login do Firebase configurado no projeto provisório. As funções públicas de cadastro e contatos dependem das regras complementares em `firestore.rules.ira-ADICIONAR.txt`.
+O painel depende do login do Firebase configurado no projeto provisório. As funções públicas de cadastro e contatos dependem das regras complementares em `firestore.rules`.
 
 ## Antes de produção
 
@@ -98,7 +100,7 @@ Crie um Firebase e um repositório GitHub próprios, substitua os valores de `co
 
 ## Ideias de nomes
 
-Além de Viva Ira, boas alternativas são **Perto de Ira**, **Conecta Ira**, **Ira em Rede**, **Mapa da Cidade**, **Aqui em Ira**, **Vitrine Ira** e **Meu Comércio Ira**. Antes de decidir, confira domínio, redes sociais, facilidade de pronúncia e possibilidade de expansão para cidades próximas.
+Se o nome Guia Busca não puder ser registrado, boas alternativas são **Perto de Ira**, **Conecta Ira**, **Ira em Rede**, **Mapa da Cidade**, **Aqui em Ira**, **Vitrine Ira** e **Meu Comércio Ira**. Antes de decidir, confira domínio, redes sociais, facilidade de pronúncia e possibilidade de expansão para cidades próximas.
 
 ## Botão "Site" da empresa
 - No painel, a empresa tem o campo **Site (link)**. O botão "Site" aparece na ficha a partir do plano **Presença** (Instagram e Facebook continuam no Premium). Para mudar, edite `features.site` em `config.js`.
@@ -109,7 +111,7 @@ Além de Viva Ira, boas alternativas são **Perto de Ira**, **Conecta Ira**, **I
 - No painel, em **Cadastros**, o botão **Criar ficha** abre a empresa já preenchida com esses dados. Ao salvar, o pedido vira "cadastrado".
 - O plano pedido NÃO é ativado sozinho. Depois de confirmar o pagamento, clique em **Pagamento confirmado: ativar plano pedido**: o plano e a validade (hoje + meses contratados) são preenchidos e você salva.
 - Descontos por período (5%, 10% e 15%) e o preço por dia (total ÷ dias) ficam em `config.js` (`PERIODOS`). Ajuste os percentuais como quiser.
-- **IMPORTANTE:** cole de novo o arquivo `firestore.rules.ira-ADICIONAR.txt` nas regras do Firebase, porque o pedido ganhou campos novos. Sem isso o envio do formulário é recusado.
+- **IMPORTANTE:** cole de novo o arquivo `firestore.rules` nas regras do Firebase, porque o pedido ganhou campos novos. Sem isso o envio do formulário é recusado.
 
 ## Recursos por plano (versão atual)
 - **Gratuito:** nome, categoria, endereço, telefone, **número de WhatsApp (só o número, sem botão)**, horário, 1 foto.
@@ -117,3 +119,37 @@ Além de Viva Ira, boas alternativas são **Perto de Ira**, **Conecta Ira**, **I
 - **Destaque:** + botão Facebook, prioridade nas listas, selo Verificado, métricas, até 6 fotos.
 - **Premium:** + botão Site, prioridade na home, banners e novidades, relatório avançado, até 10 fotos.
 Tudo isso é controlado em `config.js` (`PLANOS` e `features`).
+
+## Publicação dos dados: lista estática (custo zero de leitura)
+
+**O que mudou.** Antes, cada visita lia todas as empresas do Firestore (500 empresas = 500 leituras por visita; a cota gratuita é de 50.000 leituras por dia). Agora o site público lê dois arquivos prontos, `data/negocios.json` e `data/conteudo.json`, e **não faz nenhuma leitura no Firestore**. O Firestore continua sendo usado para: login e edição no painel, pedidos de cadastro e registro de cliques.
+
+**Como publicar depois de editar no painel** (as edições ficam no Firestore até serem publicadas):
+
+1. **Automático.** O arquivo `.github/workflows/publicar-dados.yml` roda uma vez por dia, copia o Firestore para `data/` e faz o commit só se algo mudou. Para publicar na hora: GitHub → aba **Actions** → "Publicar dados do guia" → **Run workflow**.
+2. **Manual.** Painel → **Configurações → Publicar lista no site** → baixe `negocios.json` e `conteudo.json`, coloque na pasta `data/` e faça o commit.
+3. **Pelo computador.** `node scripts/exportar-dados.mjs` (Node 22.7 ou mais novo). Não precisa de senha: as regras já deixam essas coleções públicas para leitura.
+
+**Proteções.** O script recusa gravar se o Firestore voltar sem nenhuma empresa ativa (evita esvaziar o guia por falha de rede ou de regras; use `--forcar` se for de propósito). Empresas desativadas não entram no arquivo público.
+
+**Conferir o que está no banco.** Abra `index.html?live`: força a leitura direta do Firestore (use só para conferência, porque gasta leituras). O rodapé de `?debug` mostra a fonte dos dados em uso.
+
+**Atenção.** O que já está em `data/negocios.json` hoje são os dados de demonstração. Depois do primeiro cadastro real no painel, rode a publicação; os arquivos de demonstração serão substituídos pelo conteúdo do Firestore. Banners, novidades e plantões também vêm do Firestore: o que só existir no `conteudo.json` de demonstração será substituído.
+
+**Se o site ficar no Cloudflare Pages:** o commit do robô dispara a publicação sozinho. O plano gratuito permite 500 publicações por mês e 20.000 arquivos por site. Cada commit (inclusive o do robô e o de cada envio de fotos) gera uma publicação, e fotos no repositório contam como arquivos: por isso a migração das fotos para o R2 é o próximo passo antes de crescer.
+
+
+## Tipo de negócio, CNPJ opcional e selos (fase 1)
+- **Formulário público:** campo "Tipo de negócio" (Tenho CNPJ / Sou MEI / Sou autônomo / Ainda não tenho CNPJ) e CNPJ opcional, validado pelo dígito verificador. CPF nunca é pedido.
+- **Selos no guia:** "MEI" e "Autônomo" seguem o que a pessoa declarou. "CNPJ conferido" só aparece depois que você marca a caixa no editor da empresa (painel) e só então o número do CNPJ fica público.
+- **Como conferir:** consulte a situação cadastral do CNPJ no site da Receita Federal e marque "CNPJ conferido". A data fica gravada.
+- **Página "Formalize seu negócio":** `#formalizar` (link no rodapé e no formulário). Revise os valores do DAS e o limite do MEI todo início de ano.
+- **Importação CSV:** coluna opcional `tipo_negocio` (mei, autonomo, cnpj, naotem). O modelo foi corrigido (a coluna "site" estava faltando nos exemplos).
+- **Regras do Firestore:** publique o `firestore.rules` novamente (aceita `tipoNegocio` e `cnpj` em `ira_cadastros`). Sem isso, cadastros com esses campos serão recusados.
+- **Para depois:** verificação de WhatsApp e filtro "Emite nota fiscal".
+
+## Busca rápida (celular) × Versão completa
+- No celular o guia abre em **Busca rápida**: busca no topo, "Aberto agora" em círculos, categorias e lista com WhatsApp / Ligar / Rota. O seletor "Busca rápida | Versão completa" fica no topo e a escolha é lembrada no aparelho.
+- No computador (telas acima de 720 px) é sempre a versão completa, sem seletor.
+- Para abrir o celular na versão completa por padrão, troque `'rapido'` por `'completo'` em `store.get('modo', 'rapido')` no `index.html`.
+- Na busca rápida também ficam visíveis os atalhos **Perto de mim**, **Delivery**, **Emergência 24h** e **Entrega grátis**, e o filtro por **bairro**. Com "Perto de mim" ativo, cada empresa mostra a distância e o tempo estimado a pé (até 1,5 km) ou de bicicleta.
